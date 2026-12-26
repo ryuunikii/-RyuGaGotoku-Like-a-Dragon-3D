@@ -11,7 +11,7 @@ public class CameraController : Script<Node>{
     [Property] public float max_limit = 2.5f;
     [Property] public float focus_speed = 3f;
 
-    Camera3D camera; //the camera
+    public Camera3D camera; //the camera
     Node3D focus_point; //what the camera is looking at
     Node3D nest; //smoothly follows player and camera hangs off of it
     Node3D mount; //where the camera wants to be
