@@ -62,7 +62,7 @@ System.namespace("Game", function (namespace)
         --the parent's destination
 
         --sweep the collider with the parent's current position and destination. 
-        local result = this.parent:GetWorld():SweepTest(this.collider, from, to, 0xFF)
+        local result = this.parent.__node:GetWorld():SweepTest(this.collider, from, to, 0xFF)
 
 
         --wall normal (flattened to the horizontal plane).
@@ -119,8 +119,8 @@ System.namespace("Game", function (namespace)
         end
       end
 
-      local pos = this.parent:GetWorldPosition()
-      this.parent:SetWorldPosition(Vec(pos.x + total_x, pos.y + total_y, pos.z + total_z))
+      local pos = this.parent.__node:GetWorldPosition()
+      this.parent.__node:SetWorldPosition(Vec(pos.x + total_x, pos.y + total_y, pos.z + total_z))
     end
     Move = function (this, deltaTime)
       HandleCollisions(this, Vec(this.velocity.x * deltaTime, 0, this.velocity.z * deltaTime))

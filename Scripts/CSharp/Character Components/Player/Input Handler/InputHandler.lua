@@ -55,11 +55,6 @@ System.namespace("Game", function (namespace)
       return Input.IsKeyDown(Key.ShiftL) or Input.IsGamepadDown(7 --[[(int)Gamepad.R1]])
     end
     return {
-      base = function (out)
-        return {
-          out.Polyphase.Script
-        }
-      end,
       GetInputVector = GetInputVector,
       GetInputAction = GetInputAction,
       IsGuarding = IsGuarding,
@@ -70,24 +65,4 @@ end)
 
 CSharpCore.Finalize({ "Game.InputHandler" })
 
-InputHandler = {}
-
-function InputHandler:Create()
-    self.__cs = CSharpCore.New(Game.InputHandler, self)
-end
-
-function InputHandler:GetInputAction()
-    return self.__cs:GetInputAction()
-end
-
-function InputHandler:GetInputVector()
-    return self.__cs:GetInputVector()
-end
-
-function InputHandler:IsGuarding()
-    return self.__cs:IsGuarding()
-end
-
-function InputHandler:IsLockedOn()
-    return self.__cs:IsLockedOn()
-end
+InputHandler = InputHandler or {}
