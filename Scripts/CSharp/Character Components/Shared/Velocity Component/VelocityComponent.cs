@@ -12,11 +12,11 @@
         
         Vector3 velocity = new Vector3(0, 0, 0);
         
-        Node3D parent;
+        Script3D parent;
         Primitive3D collider;
 
         //called by parent to create a new velocity component.
-        public VelocityComponent(Node3D par, Primitive3D col){
+        public VelocityComponent(Script3D par, Primitive3D col){
             parent = par;
             collider = col;
         }

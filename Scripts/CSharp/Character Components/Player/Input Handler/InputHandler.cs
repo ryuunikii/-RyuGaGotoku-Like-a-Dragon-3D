@@ -3,8 +3,7 @@ using Polyphase;
 
 
 //Reads and returns player input.
-public class InputHandler : Script{
-    
+public class InputHandler{
     //Reads the state of the circle pad and returns it as a vector.
     public Vector3 GetInputVector(){
         Vector3 input_vector = new Vector3();
