@@ -27,8 +27,13 @@ public class Moving : PlayerState{
             return;
         }
 
-        if(player.input_handler.GetInputAction() == "Quickstep"){
+        if(player.input_handler.GetInputAction() == "Quickstep"){ //
             state_machine.ChangeState("Quickstep");
+            return;
+        }
+
+        if (player.input_handler.IsGuarding()){
+            state_machine.ChangeState("Guarding");
             return;
         }
     }

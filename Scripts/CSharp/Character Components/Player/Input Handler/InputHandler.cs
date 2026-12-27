@@ -17,7 +17,7 @@ public class InputHandler{
         else{
             input_vector = new Vector3();
         }
-        return input_vector.Normalize();
+        return input_vector;
     }
 
     //returns a different string depending on what input is being pressed. 

@@ -30,5 +30,10 @@ public class Idle : PlayerState{
             state_machine.ChangeState("Quickstep");
             return;
         }
+
+        if (player.input_handler.IsGuarding()){
+            state_machine.ChangeState("Guarding");
+            return;
+        }
     }
 }

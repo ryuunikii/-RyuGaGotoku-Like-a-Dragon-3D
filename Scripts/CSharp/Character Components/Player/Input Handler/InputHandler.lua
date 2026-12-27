@@ -22,7 +22,7 @@ System.namespace("Game", function (namespace)
       else
         input_vector = Vec()
       end
-      return input_vector:Normalize()
+      return input_vector
     end
     GetInputAction = function (this)
       if Input.IsGamepadReleased(4 --[[(int)Gamepad.Y]]) then

@@ -11,7 +11,7 @@ public class Player : Script3D{
     [Property] float decceleration = 0;
     Camera3D camera;
     public Vector3 input_direction  = new Vector3(); //input direction given from the input component.
-    bool locked_on = false;
+    public bool locked_on = false;
 
     //Components
     public InputHandler input_handler;
@@ -20,7 +20,7 @@ public class Player : Script3D{
     public Node3D camera_focus;
     public VelocityComponent velocity_component;
     public AnimationController animation_controller;
-    Targetable target; //The targetable component of the closest enemy.
+    public Targetable target; //The targetable component of the closest enemy.
     public SkeletalMesh3D mesh;
 
     public override void Create()
@@ -54,6 +54,7 @@ public class Player : Script3D{
         AddState("Idle", new Idle());
         AddState("Moving", new Moving());
         AddState("Quickstep", new Quickstep());
+        AddState("Guarding", new Guarding());
 
         state_machine.ChangeState("Idle"); //start off in the idle state
         
