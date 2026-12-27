@@ -9,8 +9,8 @@ public class Player : Script3D{
     [Property] float max_speed = 0;
     [Property] float acceleration = 0;
     [Property] float decceleration = 0;
-
-    Vector3 input_direction  = new Vector3(); //input direction given from the input component.
+    Camera3D camera;
+    public Vector3 input_direction  = new Vector3(); //input direction given from the input component.
     bool locked_on = false;
 
     //Components
@@ -18,9 +18,9 @@ public class Player : Script3D{
     StateMachine state_machine;
     Box3D collider;
     public Node3D camera_focus;
-    VelocityComponent velocity_component;
-    CameraController camera;
+    public VelocityComponent velocity_component;
     Targetable target; //The targetable component of the closest enemy.
+    SkeletalMesh3D mesh;
 
     public override void Create()
     {
@@ -33,7 +33,8 @@ public class Player : Script3D{
         //get child nodes
         collider = (Box3D)FindChild("Collider", true);
         camera_focus = (Node3D)FindChild("Camera Focus", true);
-        camera = CameraController.Instance;
+        camera = (Camera3D)FindChild("Camera", true);
+        mesh = (SkeletalMesh3D)FindChild("Skeletal Mesh", true);
 
         //create components
         velocity_component = new VelocityComponent(this, collider);
@@ -44,18 +45,29 @@ public class Player : Script3D{
         velocity_component.acceleration = acceleration;
         velocity_component.decceleration = decceleration;
 
+        //initialize state machine with all it's states
+        state_machine.Initialize("Idle", new Idle());
+        state_machine.Initialize("Moving", new Moving());
+        
+        state_machine.ChangeState("Idle"); //start off in the idle state
         
     }
     
     public override void Tick(float deltaTime)
     {   
+        //locking on and getting closest target
         locked_on = input_handler.IsLockedOn();
 
         if (locked_on){
             target = GetClosestTarget(GetWorldPosition());
         } 
 
-        GetOrbitingInput(input_handler.GetInputVector());
+        //get input
+        input_direction = input_handler.GetInputVector();
+        
+        velocity_component.Move(deltaTime);
+        
+        state_machine.Update(deltaTime);
     }
 
     public Vector3 GetOrbitingInput(Vector3 direction){ //returns an input direction relative to a target for the player to orbit around.
@@ -65,55 +77,55 @@ public class Player : Script3D{
         float x_speed = direction.X; 
         float z_speed = direction.Z;
 
-        Vector3 t = new Vector3();
+        Vector3 orbit_target = new Vector3();
 
         if (locked_on){ //if the player is locked on the orbiting target is the closest enemy, if not it's the camera.
             //flip the input direction if the player is locked on (since the enemy is in front of the player and the camera is always behind)
             x_speed = x_speed * -1;
             z_speed = z_speed * -1;
 
-            t = target.GetPosition();
+            orbit_target = target.GetPosition();
         }
         else{
-           t = camera.camera.GetWorldPosition();
+           orbit_target = camera.GetWorldPosition();
         }
 
-        Vector3 orbit_target = new Vector3(t.X, 0, t.Z); //the orbit target
+        orbit_target.Y = 0;
 
-        Vector3 p = GetWorldPosition();
-        Vector3 player_position = new Vector3(p.X, 0, p.Z); //the player's current position
-
-        //direction and distance to target
-        Vector3 target_direction = orbit_target - player_position;
-        float distance_to_target = (float)Math.Sqrt(target_direction.Length2());
-
-        if(distance_to_target < 0.001){ //return if there's no direction to move in
-            return result;    
-        }
+        Vector3 player_position = GetWorldPosition(); //the player's current position
+        player_position.Y = 0;
 
         if(z_speed != 0){ // forward/back movement: move towards or away from the target. 
-            Vector3 dir = target_direction * (1/distance_to_target);
+            Vector3 dif = orbit_target - player_position;
+            float dif_len = (float)Math.Sqrt(dif.Length2());
+
+            Vector3 dir = dif * (1/dif_len);
 
             result = result - dir * z_speed;
         }
 
+
         if(x_speed != 0){ // left/right movement: move in a circle around the target. 
             float d = x_speed * max_speed / 30; //how far we want to travel along the circle in 1 step.
             
-            //getting the angle for the circle to rotate the direction
-            float ratio =  Math.Clamp(d / (2 * distance_to_target), -1, 1); //safeguard
-            float alpha = 2 * (float)Math.Asin(ratio) * 57.29578f;
+             //direction and distance to target
+            Vector3 target_direction = orbit_target - player_position;
+            float distance_to_target = (float)Math.Sqrt(target_direction.Length2());
 
-            //rotate the line between the player and target by the above angle so we can move along it. 
-            Vector3 rotated_direction = Vector3.Rotate(target_direction, alpha, new Vector3(0, 1, 0));
-            Vector3 d_vector = orbit_target - rotated_direction - player_position;
+            if(distance_to_target > 0.001){
+                //getting the angle for the circle to rotate the direction
+                float alpha = 2 * (float)Math.Asin(d/(2 * distance_to_target));
 
+                //rotate the line between the player and target by the above angle so we can move along it. 
+                Vector3 rotated_direction = Vector3.Rotate(target_direction, -alpha, new Vector3(0, 1, 0));
+                Vector3 d_vector = orbit_target - rotated_direction - player_position;
 
-            //keep only the direction and not the size of the step as that's the velocity component's job.
-            float step_len = (float)Math.Sqrt(d_vector.Length2());
-            if(step_len > 0.0001f){
-                float s = Math.Abs(x_speed) / step_len;
-                result = result + d_vector * s;
+                //keep only the direction and not the length
+                float step_len = (float)Math.Sqrt(d_vector.Length2());
+                if(step_len > 0.001){
+                    result = result + d_vector * (Math.Abs(x_speed) / step_len);              
+                }
+
             }
         }
 
@@ -144,4 +156,13 @@ public class Player : Script3D{
 
         return closest;    
     }
+
+    public void RotateMesh(){//rotates the mesh in the direction of the velocity.
+        float angle_rad = (float)Math.Atan2(velocity_component.velocity.X, velocity_component.velocity.Z); //angle of the velocity
+        float angle_deg = Mathf.Deg(angle_rad); //convert into degrees
+
+        mesh.SetRotation(new Vector3(0, angle_deg, 0)); //rotate the mesh
+        
+    }
+    
 }

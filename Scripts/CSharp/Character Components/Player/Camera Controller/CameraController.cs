@@ -2,23 +2,21 @@ using System;
 using Polyphase;
 
 //Third person camera controller made to follow the player smoothly. 
-public class CameraController : Script<Node>{
+public class CameraController : Script{
     public static CameraController Instance; //makes the class accessible to other scripts
 
     //inspector values
     [Property] public float sensitivity = 0.5f;
     [Property] public float min_limit = 0.5f;
     [Property] public float max_limit = 2.5f;
-    [Property] public float focus_speed = 3f;
+    [Property] public float focus_speed = 5f;
 
     public Camera3D camera; //the camera
     Node3D focus_point; //what the camera is looking at
-    Node3D nest; //smoothly follows player and camera hangs off of it
+    public Node3D nest; //smoothly follows player and camera hangs off of it
     Node3D mount; //where the camera wants to be
     Player player;
     Vector3 offset = new Vector3(0, 0, 0); //Vector from the mount to the camera. Rotating this lets the camera orbit.
-
-    const float RAD_TO_DEG = 57.29578f;
 
     public override void Create(){
         base.Create();
@@ -29,11 +27,11 @@ public class CameraController : Script<Node>{
         base.Start();
         
         //get all child nodes
-        camera = (Camera3D)FindChild("Camera3D", true);
+        camera = (Camera3D)FindChild("Camera", true);
         focus_point = (Node3D)FindChild("Focus Point", true);
         nest = (Node3D)FindChild("Camera Nest", true);
         mount = (Node3D)FindChild("Camera Mount", true);
-
+       
         player = Player.Instance; //access player
 
         if (Math.Sqrt(offset.Length2()) == 0){ //set the offset to the distance between the camera and focus point.
@@ -124,7 +122,7 @@ public class CameraController : Script<Node>{
 
         float cos_angle = Math.Clamp(dot / length, -1f, 1f); 
 
-        float alpha = (float)Math.Acos(cos_angle) * RAD_TO_DEG; //angle to rotate around.
+        float alpha = (float)Math.Acos(cos_angle); //angle to rotate around.
 
         Vector3 decider = Vector3.Cross(new_direction, old_offset_projected); //Decides whether to go clockwise or counter clockwise.
 

@@ -26,7 +26,7 @@ System.namespace("Game", function (namespace)
       System.base(this).Start(this)
 
       --get all child nodes
-      this.camera = System.cast(Polyphase.Camera3D, this.__node:FindChild("Camera3D", true))
+      this.camera = System.cast(Polyphase.Camera3D, this.__node:FindChild("Camera", true))
       this.focus_point = System.cast(Polyphase.Node3D, this.__node:FindChild("Focus Point", true))
       this.nest = System.cast(Polyphase.Node3D, this.__node:FindChild("Camera Nest", true))
       this.mount = System.cast(Polyphase.Node3D, this.__node:FindChild("Camera Mount", true))
@@ -127,7 +127,7 @@ System.namespace("Game", function (namespace)
 
       local cos_angle = math.Clamp(dot / length, - 1, 1)
 
-      local alpha = System.ToSingle(math.Acos(cos_angle)) * 57.2957802 --[[CameraController.RAD_TO_DEG]]
+      local alpha = System.ToSingle(math.Acos(cos_angle))
       --angle to rotate around.
 
       local decider = Vector.Cross(new_direction, old_offset_projected)
@@ -142,7 +142,7 @@ System.namespace("Game", function (namespace)
     class = {
       base = function (out)
         return {
-          out.Polyphase.Script_1(out.Polyphase.Node)
+          out.Polyphase.Script
         }
       end,
       Create = Create,
@@ -162,7 +162,7 @@ function CameraController:Create()
     self.sensitivity = 0.5
     self.min_limit = 0.5
     self.max_limit = 2.5
-    self.focus_speed = 3
+    self.focus_speed = 5
     self.__cs = CSharpCore.New(Game.CameraController, self)
     self.__cs:Create()
 end

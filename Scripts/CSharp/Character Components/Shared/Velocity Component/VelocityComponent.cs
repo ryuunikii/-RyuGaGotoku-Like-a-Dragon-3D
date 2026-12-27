@@ -10,7 +10,7 @@
         public float decceleration = 0;
 
         
-        Vector3 velocity = new Vector3(0, 0, 0);
+        public Vector3 velocity = new Vector3(0, 0, 0);
         
         Script3D parent;
         Primitive3D collider;
