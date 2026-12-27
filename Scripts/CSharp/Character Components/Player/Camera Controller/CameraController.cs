@@ -31,7 +31,7 @@ public class CameraController : Script{
         mount = (Node3D)FindChild("Camera Mount", true);
         player = (Node3D)GetParent();
         if (Math.Sqrt(offset.Length2()) == 0){ //set the offset to the distance between the camera and focus point.
-            offset = (camera.GetWorldPosition() - focus_point.GetWorldPosition()) * 2f;
+            offset = (camera.GetWorldPosition() - focus_point.GetWorldPosition()) * 1.5f;
         }
     }
 

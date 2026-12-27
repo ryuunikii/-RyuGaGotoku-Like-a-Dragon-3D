@@ -29,7 +29,7 @@ System.namespace("Game", function (namespace)
       this.player = System.cast(Polyphase.Node3D, this.__node:GetParent())
       if math.Sqrt(this.offset:Length2()) == 0 then
         --set the offset to the distance between the camera and focus point.
-        this.offset = (((this.camera:GetWorldPosition() - this.focus_point:GetWorldPosition())) * 2)
+        this.offset = (((this.camera:GetWorldPosition() - this.focus_point:GetWorldPosition())) * 1.5)
       end
     end
     Tick = function (this, deltaTime)

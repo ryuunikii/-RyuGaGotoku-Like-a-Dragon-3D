@@ -8,18 +8,21 @@ System.namespace("Game", function (namespace)
   namespace.class("Quickstep", function (namespace)
     local EnterState, Update
     EnterState = function (this)
-      --animation params
-      this.anim_name = "Running"
-      this.loop_animation = false
+      --animation params & quickstep direction
+      --Get the quickstep direction: if no direction is available from input default to backwards relative to the player mesh.
+      if math.Sqrt(this.player.input_direction:Length2()) > 0.15 then
+        this.anim_name = "Running"
+        this.loop_animation = false
+        this.direction = this.player:GetOrbitingInput(this.player.input_direction)
+      else
+        this.anim_name = "Quickstep"
+        this.loop_animation = true
+        this.direction = this.player.mesh:GetForwardVector()
+      end
+
 
       System.base(this).EnterState(this)
 
-      --Get the quickstep direction: if no direction is available from input default to backwards relative to the player mesh.
-      if math.Sqrt(this.player.input_direction:Length2()) > 0.15 then
-        this.direction = this.player:GetOrbitingInput(this.player.input_direction)
-      else
-        this.direction = this.player.mesh:GetForwardVector()
-      end
 
       this.direction.y = 0
       --no vertical movement
@@ -29,18 +32,24 @@ System.namespace("Game", function (namespace)
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)
 
-      local progress = this:GetCurrentStateTime() / this.duration
-      --how far along we are on the quickstep.
+      if this:WorksLongerThan(this.delay) then
+        local progress = this:GetCurrentStateTime() / this.duration
+        --how far along we are on the quickstep.
 
-      local speed = this.init_speed * (1 - progress) * (1 - progress)
-      --lowers the speed smoothly as the state progresses. 
+        local speed = this.init_speed * (1 - progress) * (1 - progress)
+        --lowers the speed smoothly as the state progresses. 
 
-      this.player.velocity_component.velocity = Vec(this.direction.x * speed, 0, this.direction.z * speed)
-      --move the player.
+        this.player.velocity_component.velocity = Vec(this.direction.x * speed, 0, this.direction.z * speed)
+        --move the player.
+      end
 
       --state transitions
       if this:WorksLongerThan(this.duration) then
-        this.state_machine:ChangeState("Idle")
+        if math.Sqrt(this.player.input_direction:Length2()) <= 0.15 then
+          this.state_machine:ChangeState("Idle")
+        else
+          this.state_machine:ChangeState("Moving")
+        end
       end
     end
     return {
@@ -49,9 +58,10 @@ System.namespace("Game", function (namespace)
           out.Game.PlayerState
         }
       end,
-      duration = 0.2,
-      distance = 8,
+      duration = 0.4,
+      distance = 30,
       init_speed = 0,
+      delay = 0.05,
       EnterState = EnterState,
       Update = Update
     }
