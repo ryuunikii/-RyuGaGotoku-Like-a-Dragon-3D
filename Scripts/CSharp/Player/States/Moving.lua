@@ -8,19 +8,32 @@ System.namespace("Game", function (namespace)
   namespace.class("Moving", function (namespace)
     local EnterState, Update
     EnterState = function (this)
+      --animation params
       this.anim_name = "Running"
+      this.loop_animation = true
 
       System.base(this).EnterState(this)
     end
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)
 
+      --move the player
       this.player.velocity_component.velocity = this.player.velocity_component:Accelerate(this.player:GetOrbitingInput(this.player.input_direction:Normalize()), deltaTime)
 
       this.player:RotateMesh()
+      --rotate the mesh so it faces the correct direction
 
+
+      --State transitions
       if math.Sqrt(this.player.input_direction:Length2()) <= 0.15 then
+        --transition into idle if there's no input from the circle stick.
         this.state_machine:ChangeState("Idle")
+        return
+      end
+
+      if this.player.input_handler:GetInputAction() == "Quickstep" then
+        this.state_machine:ChangeState("Quickstep")
+        return
       end
     end
     return {

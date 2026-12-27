@@ -29,7 +29,7 @@ public class InputHandler{
         if (Input.IsGamepadReleased((int)Gamepad.X)){
             return "Heavy Attack";   
         }
-        if (Input.IsGamepadPressed((int)Gamepad.B)){
+        if (Input.IsGamepadPressed((int)Gamepad.B) || Input.IsKeyPressed(Key.Space)){
             return "Quickstep";           
         }
         if (Input.IsGamepadPressed((int)Gamepad.A)){

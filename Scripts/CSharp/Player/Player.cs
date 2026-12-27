@@ -14,14 +14,14 @@ public class Player : Script3D{
     bool locked_on = false;
 
     //Components
-    InputHandler input_handler;
+    public InputHandler input_handler;
     StateMachine state_machine;
     Box3D collider;
     public Node3D camera_focus;
     public VelocityComponent velocity_component;
     public AnimationController animation_controller;
     Targetable target; //The targetable component of the closest enemy.
-    SkeletalMesh3D mesh;
+    public SkeletalMesh3D mesh;
 
     public override void Create()
     {
@@ -51,9 +51,10 @@ public class Player : Script3D{
         animation_controller.mesh = mesh;
 
         //initialize state machine with all it's states
-        state_machine.Initialize("Idle", new Idle());
-        state_machine.Initialize("Moving", new Moving());
-        
+        AddState("Idle", new Idle());
+        AddState("Moving", new Moving());
+        AddState("Quickstep", new Quickstep());
+
         state_machine.ChangeState("Idle"); //start off in the idle state
         
     }
@@ -63,7 +64,7 @@ public class Player : Script3D{
         //locking on and getting closest target
         locked_on = input_handler.IsLockedOn();
 
-        if (locked_on){
+        if (locked_on && GetClosestTarget(GetWorldPosition()) != null){
             target = GetClosestTarget(GetWorldPosition());
         } 
 
@@ -168,6 +169,15 @@ public class Player : Script3D{
 
         mesh.SetRotation(new Vector3(0, angle_deg, 0)); //rotate the mesh
         
+    }
+
+    public void AddState(String name, PlayerState state){ //Initializes states and sets the player field to itself
+        state.player = this;
+        state_machine.Initialize(name, state);
+    }
+
+    public Node3D GetCameraFocus(){
+        return camera_focus;
     }
     
 }

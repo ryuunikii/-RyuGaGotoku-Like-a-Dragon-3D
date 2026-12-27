@@ -33,7 +33,7 @@ System.namespace("Game", function (namespace)
       if Input.IsGamepadReleased(3 --[[(int)Gamepad.X]]) then
         return "Heavy Attack"
       end
-      if Input.IsGamepadPressed(1 --[[(int)Gamepad.B]]) then
+      if Input.IsGamepadPressed(1 --[[(int)Gamepad.B]]) or Input.IsKeyPressed(Key.Space) then
         return "Quickstep"
       end
       if Input.IsGamepadPressed(0 --[[(int)Gamepad.A]]) then

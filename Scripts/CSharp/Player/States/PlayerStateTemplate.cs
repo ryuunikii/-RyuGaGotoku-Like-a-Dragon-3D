@@ -4,13 +4,14 @@ public class PlayerState : State {
     public Player player;
 
     public string anim_name = "";
+    public bool loop_animation;
+
     public override void EnterState()
     {
         base.EnterState();
 
-        player = Player.Instance;
-
-        if(player.animation_controller.GetAnimation() != anim_name){
+        //set the animation to the one for the current state
+        if(player.animation_controller.GetAnimation() != anim_name){ 
             player.animation_controller.SetAnimation(anim_name);
         }
         
@@ -20,6 +21,7 @@ public class PlayerState : State {
     {
         base.Update(deltaTime);
 
-        player.animation_controller.BlendAnimations(deltaTime, true);
+        //play animation
+        player.animation_controller.BlendAnimations(deltaTime, loop_animation);
     }
 }

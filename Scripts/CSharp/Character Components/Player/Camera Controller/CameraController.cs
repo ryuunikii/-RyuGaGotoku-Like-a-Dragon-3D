@@ -3,24 +3,22 @@ using Polyphase;
 
 //Third person camera controller made to follow the player smoothly. 
 public class CameraController : Script{
-    public static CameraController Instance; //makes the class accessible to other scripts
-
     //inspector values
     [Property] public float sensitivity = 0.5f;
     [Property] public float min_limit = 0.5f;
     [Property] public float max_limit = 2.5f;
     [Property] public float focus_speed = 5f;
-
+    Node3D player;
     public Camera3D camera; //the camera
     Node3D focus_point; //what the camera is looking at
     public Node3D nest; //smoothly follows player and camera hangs off of it
     Node3D mount; //where the camera wants to be
-    Player player;
+
     Vector3 offset = new Vector3(0, 0, 0); //Vector from the mount to the camera. Rotating this lets the camera orbit.
 
     public override void Create(){
         base.Create();
-        Instance = this;
+
     }
 
     public override void Start(){
@@ -31,9 +29,7 @@ public class CameraController : Script{
         focus_point = (Node3D)FindChild("Focus Point", true);
         nest = (Node3D)FindChild("Camera Nest", true);
         mount = (Node3D)FindChild("Camera Mount", true);
-       
-        player = Player.Instance; //access player
-
+        player = (Node3D)GetParent();
         if (Math.Sqrt(offset.Length2()) == 0){ //set the offset to the distance between the camera and focus point.
             offset = (camera.GetWorldPosition() - focus_point.GetWorldPosition()) * 2f;
         }
@@ -53,8 +49,11 @@ public class CameraController : Script{
 
     
     void MoveFocusPoint(float deltaTime){ //Smoothly moves the focus point towards the player.
+
+        Node3D camera_focus = (Node3D)Lua.Call(player, "GetCameraFocus");
+
         Vector3 current_pos = focus_point.GetWorldPosition(); //where the focus point is now
-        Vector3 target_pos = player.camera_focus.GetWorldPosition(); //target position of the focus point
+        Vector3 target_pos = camera_focus.GetWorldPosition(); //target position of the focus point
        
         Vector3 new_focus = current_pos; //start at the current position.
 
@@ -76,8 +75,10 @@ public class CameraController : Script{
 
     
     void MoveCameraMount(float deltaTime){ //moves the mount towards the player, then puts the nest at mount + offset.
+        Node3D camera_focus = (Node3D)Lua.Call(player, "GetCameraFocus");
+
         Vector3 current_pos = mount.GetWorldPosition(); //where the mount is now
-        Vector3 target_pos = player.camera_focus.GetWorldPosition(); //the player's position
+        Vector3 target_pos = camera_focus.GetWorldPosition(); //the player's position
 
         //smoothly move the mount to the player
         float t = FollowFactor(deltaTime);

@@ -4,8 +4,10 @@ using Polyphase;
 public class Idle : PlayerState{
 
     public override void EnterState()
-    {
-        anim_name = "Idle";
+    {   
+        //animation params
+        anim_name = "Idle"; 
+        loop_animation = true;
         base.EnterState();
 
        
@@ -14,10 +16,18 @@ public class Idle : PlayerState{
     {
         base.Update(deltaTime);
 
+        //smoothly stop the player movement
         player.velocity_component.velocity = player.velocity_component.Deccelerate(deltaTime);
         
-        if(Math.Sqrt(player.input_direction.Length2()) > 0.15){
+
+        //state transitions
+        if(Math.Sqrt(player.input_direction.Length2()) > 0.15){ //transition into the moving state if there's input from the circle stick.
             state_machine.ChangeState("Moving");
+            return;
+        }
+
+        if(player.input_handler.GetInputAction() == "Quickstep"){
+            state_machine.ChangeState("Quickstep");
             return;
         }
     }

@@ -8,16 +8,27 @@ System.namespace("Game", function (namespace)
   namespace.class("Idle", function (namespace)
     local EnterState, Update
     EnterState = function (this)
+      --animation params
       this.anim_name = "Idle"
+      this.loop_animation = true
       System.base(this).EnterState(this)
     end
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)
 
+      --smoothly stop the player movement
       this.player.velocity_component.velocity = this.player.velocity_component:Deccelerate(deltaTime)
 
+
+      --state transitions
       if math.Sqrt(this.player.input_direction:Length2()) > 0.15 then
+        --transition into the moving state if there's input from the circle stick.
         this.state_machine:ChangeState("Moving")
+        return
+      end
+
+      if this.player.input_handler:GetInputAction() == "Quickstep" then
+        this.state_machine:ChangeState("Quickstep")
         return
       end
     end
