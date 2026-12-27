@@ -6,7 +6,12 @@ Script.Require("CSharp/Player/States/PlayerStateTemplate")
 local System = System
 System.namespace("Game", function (namespace)
   namespace.class("Moving", function (namespace)
-    local Update
+    local EnterState, Update
+    EnterState = function (this)
+      this.anim_name = "Running"
+
+      System.base(this).EnterState(this)
+    end
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)
 
@@ -24,6 +29,7 @@ System.namespace("Game", function (namespace)
           out.Game.PlayerState
         }
       end,
+      EnterState = EnterState,
       Update = Update
     }
   end)

@@ -6,7 +6,11 @@ Script.Require("CSharp/Player/States/PlayerStateTemplate")
 local System = System
 System.namespace("Game", function (namespace)
   namespace.class("Idle", function (namespace)
-    local Update
+    local EnterState, Update
+    EnterState = function (this)
+      this.anim_name = "Idle"
+      System.base(this).EnterState(this)
+    end
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)
 
@@ -14,6 +18,7 @@ System.namespace("Game", function (namespace)
 
       if math.Sqrt(this.player.input_direction:Length2()) > 0.15 then
         this.state_machine:ChangeState("Moving")
+        return
       end
     end
     return {
@@ -22,6 +27,7 @@ System.namespace("Game", function (namespace)
           out.Game.PlayerState
         }
       end,
+      EnterState = EnterState,
       Update = Update
     }
   end)

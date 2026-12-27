@@ -2,6 +2,7 @@
 Script.Require("CSharp/CSharpCore")
 Script.Require("CSharp/Character Components/Enemy/Targetable/Targetable")
 Script.Require("CSharp/Character Components/Player/Input Handler/InputHandler")
+Script.Require("CSharp/Character Components/Shared/Animation Controller/AnimationController")
 Script.Require("CSharp/Character Components/Shared/State Machine/StateMachine")
 Script.Require("CSharp/Character Components/Shared/Velocity Component/VelocityComponent")
 Script.Require("CSharp/Player/States/Idle")
@@ -39,10 +40,14 @@ System.namespace("Game", function (namespace)
       this.velocity_component = Game.VelocityComponent(this, this.collider)
       this.input_handler = Game.InputHandler()
       this.state_machine = Game.StateMachine()
+      this.animation_controller = Game.AnimationController()
 
+      --set component parameters
       this.velocity_component.max_speed = this.__node.max_speed
       this.velocity_component.acceleration = this.__node.acceleration
       this.velocity_component.decceleration = this.__node.decceleration
+
+      this.animation_controller.mesh = this.mesh
 
       --initialize state machine with all it's states
       this.state_machine:Initialize("Idle", Game.Idle())

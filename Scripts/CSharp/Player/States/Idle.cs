@@ -3,7 +3,13 @@ using Polyphase;
 
 public class Idle : PlayerState{
 
+    public override void EnterState()
+    {
+        anim_name = "Idle";
+        base.EnterState();
 
+       
+    }
     public override void Update(float deltaTime)
     {
         base.Update(deltaTime);
@@ -12,6 +18,7 @@ public class Idle : PlayerState{
         
         if(Math.Sqrt(player.input_direction.Length2()) > 0.15){
             state_machine.ChangeState("Moving");
+            return;
         }
     }
 }

@@ -19,6 +19,7 @@ public class Player : Script3D{
     Box3D collider;
     public Node3D camera_focus;
     public VelocityComponent velocity_component;
+    public AnimationController animation_controller;
     Targetable target; //The targetable component of the closest enemy.
     SkeletalMesh3D mesh;
 
@@ -40,10 +41,14 @@ public class Player : Script3D{
         velocity_component = new VelocityComponent(this, collider);
         input_handler = new InputHandler();
         state_machine = new StateMachine();
+        animation_controller = new AnimationController();
 
+        //set component parameters
         velocity_component.max_speed = max_speed;
         velocity_component.acceleration = acceleration;
         velocity_component.decceleration = decceleration;
+        
+        animation_controller.mesh = mesh;
 
         //initialize state machine with all it's states
         state_machine.Initialize("Idle", new Idle());

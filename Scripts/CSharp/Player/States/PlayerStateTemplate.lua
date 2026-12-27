@@ -11,11 +11,20 @@ System.import(function (out)
 end)
 System.namespace("Game", function (namespace)
   namespace.class("PlayerState", function (namespace)
-    local EnterState
+    local EnterState, Update
     EnterState = function (this)
       Game.State.EnterState(this)
 
       this.player = Game.Player.Instance
+
+      if this.player.animation_controller:GetAnimation() ~= this.anim_name then
+        this.player.animation_controller:SetAnimation(this.anim_name)
+      end
+    end
+    Update = function (this, deltaTime)
+      Game.State.Update(this, deltaTime)
+
+      this.player.animation_controller:BlendAnimations(deltaTime, true)
     end
     return {
       base = function (out)
@@ -23,7 +32,9 @@ System.namespace("Game", function (namespace)
           out.Game.State
         }
       end,
-      EnterState = EnterState
+      anim_name = "",
+      EnterState = EnterState,
+      Update = Update
     }
   end)
 end)
