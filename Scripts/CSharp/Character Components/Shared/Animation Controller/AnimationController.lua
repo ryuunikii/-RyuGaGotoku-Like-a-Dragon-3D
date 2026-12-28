@@ -16,25 +16,42 @@ System.namespace("Game", function (namespace)
       this.old_animation = this.current_animation
       this.current_animation = animation_name
       this.blend_time = 0
+      this.started = false
+      this.blending = true
     end
     BlendAnimations = function (this, deltaTime, loop)
-      if this.current_animation == "" then
+      if this.current_animation == "" or not this.blending then
         return
       end
 
-      this.blend_time = this.blend_time + deltaTime
-      local t = System.ToSingle(math.Min(this.blend_time / 0.15, 1))
-
-      if this.old_animation ~= "" and this.old_animation ~= this.current_animation then
-        if t < 1 then
-          this.mesh:PlayAnimation(this.old_animation, 0, loop, 1, 1)
-        else
-          this.mesh:StopAnimation(this.old_animation)
-          this.old_animation = ""
-        end
+      if not this.started then
+        this.started = true
+        this.current_loop = loop
       end
 
-      this.mesh:PlayAnimation(this.current_animation, 1, loop, 1, t)
+      if this.old_animation ~= "" and this.old_animation ~= this.current_animation then
+        this.mesh:PlayAnimation(this.old_animation, 0, this.old_loop, 1, 1)
+      end
+      if not loop then
+        this.mesh:PlayAnimation(this.current_animation, 1, false, 1, 1)
+        if this.old_animation ~= "" then
+          this.mesh:StopAnimation(this.old_animation)
+          this.old_animation = ""
+          this.blending = false
+          return
+        end
+      end
+      this.blend_time = this.blend_time + deltaTime
+      local t = System.ToSingle(math.Min(this.blend_time / 0.15, 1))
+      this.mesh:PlayAnimation(this.current_animation, 1, true, 1, t)
+
+      if t >= 1 then
+        if this.old_animation ~= "" and this.old_animation ~= this.current_animation then
+          this.mesh:StopAnimation(this.old_animation)
+        end
+        this.old_animation = ""
+        this.blending = false
+      end
     end
     GetAnimation = function (this)
       return this.current_animation
@@ -42,6 +59,10 @@ System.namespace("Game", function (namespace)
     return {
       current_animation = "",
       old_animation = "",
+      current_loop = false,
+      old_loop = false,
+      started = false,
+      blending = false,
       blend_time = 0,
       SetAnimation = SetAnimation,
       BlendAnimations = BlendAnimations,

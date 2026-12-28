@@ -36,5 +36,13 @@ public class Moving : PlayerState{
             state_machine.ChangeState("Guarding");
             return;
         }
+
+        if(player.input_handler.GetInputAction() == "LightAttack"){
+            state_machine.ChangeState("CLightAttack1");
+            
+            return;
+
+           
+        }
     }
 }

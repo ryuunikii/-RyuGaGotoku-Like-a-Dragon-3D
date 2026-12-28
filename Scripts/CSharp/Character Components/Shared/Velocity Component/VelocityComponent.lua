@@ -131,6 +131,7 @@ System.namespace("Game", function (namespace)
       decceleration = 0,
       Accelerate = Accelerate,
       Deccelerate = Deccelerate,
+      HandleCollisions = HandleCollisions,
       Move = Move,
       __ctor__ = __ctor__
     }

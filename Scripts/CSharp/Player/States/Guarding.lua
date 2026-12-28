@@ -6,7 +6,7 @@ Script.Require("CSharp/Player/States/PlayerStateTemplate")
 local System = System
 System.namespace("Game", function (namespace)
   namespace.class("Guarding", function (namespace)
-    local EnterState, Update, FaceTarget
+    local EnterState, Update
     EnterState = function (this)
       this.anim_name = "Guarding"
       this.loop_animation = true
@@ -19,41 +19,13 @@ System.namespace("Game", function (namespace)
 
       --turn the player towards the target (if there is one)
       if this.player.locked_on and this.player.target ~= nil then
-        FaceTarget(this, deltaTime)
+        this.player:FaceTarget(deltaTime)
       end
 
       --state transitions
       if not this.player.input_handler:IsGuarding() then
         this.state_machine:ChangeState("Idle")
       end
-    end
-    FaceTarget = function (this, delta_time)
-      if not this.player.locked_on or this.player.target == nil then
-        --safeguard
-        return
-      end
-
-      local direction = (this.player.target:GetPosition() - this.player.__node:GetWorldPosition())
-      --Horizontal direction from player to target
-      direction.y = 0
-
-      local target_yaw = System.ToSingle(math.Atan2(direction.x, direction.z)) * 57.29579
-      --get the yaw and convert into degrees
-
-      local current_yaw = this.player.mesh:GetRotation().y
-
-      --always get the shortest distance so the player doesn't end up rotating the long way around
-      local difference = target_yaw - current_yaw
-      while difference > 180 do
-        difference = difference - 360
-      end
-      while difference < - 180 do
-        difference = difference + 360
-      end
-
-      --rotate the mesh. Framerate independent.
-      local t = 1 - System.ToSingle(math.Exp(- 15 * delta_time))
-      this.player.mesh:SetRotation(Vec(0, current_yaw + difference * t, 0))
     end
     return {
       base = function (out)

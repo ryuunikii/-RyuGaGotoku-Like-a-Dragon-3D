@@ -31,6 +31,10 @@ System.namespace("Game", function (namespace)
         this.state_machine:ChangeState("Quickstep")
         return
       end
+      if this.player.input_handler:GetInputAction() == "Light Attack" then
+        this.state_machine:ChangeState("CLightAttack1")
+        return
+      end
 
       if this.player.input_handler:IsGuarding() then
         this.state_machine:ChangeState("Guarding")

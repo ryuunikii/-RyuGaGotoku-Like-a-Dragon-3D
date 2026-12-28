@@ -9,9 +9,11 @@ public class Player : Script3D{
     [Property] float max_speed = 0;
     [Property] float acceleration = 0;
     [Property] float decceleration = 0;
+    
     Camera3D camera;
     public Vector3 input_direction  = new Vector3(); //input direction given from the input component.
     public bool locked_on = false;
+    public float heavy_charge_amount = 0;
 
     //Components
     public InputHandler input_handler;
@@ -55,6 +57,9 @@ public class Player : Script3D{
         AddState("Moving", new Moving());
         AddState("Quickstep", new Quickstep());
         AddState("Guarding", new Guarding());
+        AddState("CLightAttack1", new CLightAttack1());
+        AddState("CHeavyAttack2Charge", new CHeavyAttack2Charge());
+        AddState("CHeavyAttack2", new CHeavyAttack2());
 
         state_machine.ChangeState("Idle"); //start off in the idle state
         
@@ -164,6 +169,32 @@ public class Player : Script3D{
         return closest;    
     }
 
+    public void FaceTarget(float delta_time){ //makes the mesh face the targeted enemy.
+        if(!locked_on || target == null){ //safeguard
+            return;    
+        }
+        
+        Vector3 direction = target.GetPosition() - GetWorldPosition(); //Horizontal direction from player to target
+        direction.Y = 0;
+
+        float target_yaw = (float)Math.Atan2(direction.X, direction.Z) * 57.29579f; //get the yaw and convert into degrees
+
+        float current_yaw = mesh.GetRotation().Y;
+
+        //always get the shortest distance so the player doesn't end up rotating the long way around
+        float difference = target_yaw - current_yaw;
+        while(difference > 180){
+            difference -= 360;
+        }
+        while(difference < -180){
+            difference += 360;
+        }
+
+        //rotate the mesh. Framerate independent.
+        float t = 1f - (float)Math.Exp(-15 * delta_time);
+        mesh.SetRotation(new Vector3(0, current_yaw + difference * t, 0));
+    }
+
     public void RotateMesh(){//rotates the mesh in the direction of the velocity.
         float angle_rad = (float)Math.Atan2(velocity_component.velocity.X, velocity_component.velocity.Z); //angle of the velocity
         float angle_deg = Mathf.Deg(angle_rad); //convert into degrees
@@ -180,5 +211,7 @@ public class Player : Script3D{
     public Node3D GetCameraFocus(){
         return camera_focus;
     }
+
+    
     
 }

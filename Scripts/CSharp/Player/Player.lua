@@ -7,6 +7,9 @@ Script.Require("CSharp/Character Components/Shared/State Machine/StateMachine")
 Script.Require("CSharp/Character Components/Shared/Velocity Component/VelocityComponent")
 Script.Require("CSharp/Player/States/Guarding")
 Script.Require("CSharp/Player/States/Idle")
+Script.Require("CSharp/Player/States/Movesets/Classic/CHeavyAttack2")
+Script.Require("CSharp/Player/States/Movesets/Classic/CHeavyAttack2Charge")
+Script.Require("CSharp/Player/States/Movesets/Classic/CLightAttack1")
 Script.Require("CSharp/Player/States/Moving")
 Script.Require("CSharp/Player/States/Quickstep")
 
@@ -21,8 +24,8 @@ end)
 System.namespace("Game", function (namespace)
   --the player class
   namespace.class("Player", function (namespace)
-    local Create, Start, Tick, GetOrbitingInput, GetClosestTarget, RotateMesh, AddState, GetCameraFocus, 
-    class, __ctor__
+    local Create, Start, Tick, GetOrbitingInput, GetClosestTarget, FaceTarget, RotateMesh, AddState, 
+    GetCameraFocus, class, __ctor__
     __ctor__ = function (this)
       this.input_direction = Vec()
     end
@@ -57,6 +60,9 @@ System.namespace("Game", function (namespace)
       AddState(this, "Moving", Game.Moving())
       AddState(this, "Quickstep", Game.Quickstep())
       AddState(this, "Guarding", Game.Guarding())
+      AddState(this, "CLightAttack1", Game.CLightAttack1())
+      AddState(this, "CHeavyAttack2Charge", Game.CHeavyAttack2Charge())
+      AddState(this, "CHeavyAttack2", Game.CHeavyAttack2())
 
       this.state_machine:ChangeState("Idle")
       --start off in the idle state
@@ -170,6 +176,35 @@ System.namespace("Game", function (namespace)
 
       return closest
     end
+    FaceTarget = function (this, delta_time)
+      --makes the mesh face the targeted enemy.
+      if not this.locked_on or this.target == nil then
+        --safeguard
+        return
+      end
+
+      local direction = (this.target:GetPosition() - this.__node:GetWorldPosition())
+      --Horizontal direction from player to target
+      direction.y = 0
+
+      local target_yaw = System.ToSingle(math.Atan2(direction.x, direction.z)) * 57.29579
+      --get the yaw and convert into degrees
+
+      local current_yaw = this.mesh:GetRotation().y
+
+      --always get the shortest distance so the player doesn't end up rotating the long way around
+      local difference = target_yaw - current_yaw
+      while difference > 180 do
+        difference = difference - 360
+      end
+      while difference < - 180 do
+        difference = difference + 360
+      end
+
+      --rotate the mesh. Framerate independent.
+      local t = 1 - System.ToSingle(math.Exp(- 15 * delta_time))
+      this.mesh:SetRotation(Vec(0, current_yaw + difference * t, 0))
+    end
     RotateMesh = function (this)
       --rotates the mesh in the direction of the velocity.
       local angle_rad = System.ToSingle(math.Atan2(this.velocity_component.velocity.x, this.velocity_component.velocity.z))
@@ -195,10 +230,12 @@ System.namespace("Game", function (namespace)
         }
       end,
       locked_on = false,
+      heavy_charge_amount = 0,
       Create = Create,
       Start = Start,
       Tick = Tick,
       GetOrbitingInput = GetOrbitingInput,
+      FaceTarget = FaceTarget,
       RotateMesh = RotateMesh,
       AddState = AddState,
       GetCameraFocus = GetCameraFocus,
@@ -238,6 +275,10 @@ end
 
 function Player:AddState(name, state)
     return self.__cs:AddState(name, state)
+end
+
+function Player:FaceTarget(delta_time)
+    return self.__cs:FaceTarget(delta_time)
 end
 
 function Player:GetCameraFocus()

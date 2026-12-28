@@ -45,7 +45,7 @@
         }
 
         //Moves the parent while stopping and sliding along walls.
-        void HandleCollisions(Vector3 dif){
+        public void HandleCollisions(Vector3 dif){
             Vector3 start = collider.GetWorldPosition();
             float limit = (float)0.05; //gap between parent and wall
 

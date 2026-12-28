@@ -20,7 +20,7 @@ public class Quickstep : PlayerState{
         }
         else{
             anim_name = "Quickstep";
-            loop_animation = true;
+            loop_animation = false;
             direction = player.mesh.GetForwardVector();
         }
         

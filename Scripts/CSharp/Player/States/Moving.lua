@@ -41,6 +41,12 @@ System.namespace("Game", function (namespace)
         this.state_machine:ChangeState("Guarding")
         return
       end
+
+      if this.player.input_handler:GetInputAction() == "LightAttack" then
+        this.state_machine:ChangeState("CLightAttack1")
+
+        return
+      end
     end
     return {
       base = function (out)

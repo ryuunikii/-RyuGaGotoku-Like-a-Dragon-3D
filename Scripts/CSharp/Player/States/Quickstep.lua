@@ -16,7 +16,7 @@ System.namespace("Game", function (namespace)
         this.direction = this.player:GetOrbitingInput(this.player.input_direction)
       else
         this.anim_name = "Quickstep"
-        this.loop_animation = true
+        this.loop_animation = false
         this.direction = this.player.mesh:GetForwardVector()
       end
 

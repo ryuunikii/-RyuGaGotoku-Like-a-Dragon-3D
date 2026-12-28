@@ -22,11 +22,10 @@ public class InputHandler{
 
     //returns a different string depending on what input is being pressed. 
     public String GetInputAction(){ 
-        if (Input.IsGamepadReleased((int)Gamepad.Y)){//The attacking inputs only return when the button is released to allow for charged attacks. 
-
+        if (Input.IsGamepadReleased((int)Gamepad.Y) || Input.IsKeyReleased(Key.Q)){//The attacking inputs only return when the button is released to allow for charged attacks. 
             return "Light Attack";
         }
-        if (Input.IsGamepadReleased((int)Gamepad.X)){
+        if (Input.IsGamepadReleased((int)Gamepad.X) || Input.IsKeyReleased(Key.E)) {
             return "Heavy Attack";   
         }
         if (Input.IsGamepadPressed((int)Gamepad.B) || Input.IsKeyPressed(Key.Space)){
@@ -35,16 +34,20 @@ public class InputHandler{
         if (Input.IsGamepadPressed((int)Gamepad.A)){
             return "Grab";
         }
-        if (Input.IsGamepadDown((int)Gamepad.Y)){
+        if (Input.IsGamepadDown((int)Gamepad.Y) || Input.IsKeyDown(Key.Q) ){
             return "Charging Light";
         }
-        if (Input.IsGamepadDown((int)Gamepad.X)){
+        if (Input.IsGamepadDown((int)Gamepad.X) || Input.IsKeyDown(Key.E)){
             return "Charging Heavy";
         }
 
         return "";
     }
-
+    
+    public bool IsChargingHeavy(){
+        return (bool)Input.IsGamepadButtonDown((int)Gamepad.X) || Input.IsKeyDown(Key.E);
+    }
+    
     //Checks if the player is guarding by returning the state of the input.
     public bool IsGuarding(){
         return Input.IsKeyDown(Key.ControlL)|| Input.IsGamepadDown((int)Gamepad.L1);

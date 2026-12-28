@@ -10,7 +10,7 @@ end)
 System.namespace("Game", function (namespace)
   --Reads and returns player input.
   namespace.class("InputHandler", function (namespace)
-    local GetInputVector, GetInputAction, IsGuarding, IsLockedOn
+    local GetInputVector, GetInputAction, IsChargingHeavy, IsGuarding, IsLockedOn
     GetInputVector = function (this)
       local input_vector = Vec()
 
@@ -25,12 +25,11 @@ System.namespace("Game", function (namespace)
       return input_vector
     end
     GetInputAction = function (this)
-      if Input.IsGamepadReleased(4 --[[(int)Gamepad.Y]]) then
+      if Input.IsGamepadReleased(4 --[[(int)Gamepad.Y]]) or Input.IsKeyReleased(Key.Q) then
         --The attacking inputs only return when the button is released to allow for charged attacks. 
-
         return "Light Attack"
       end
-      if Input.IsGamepadReleased(3 --[[(int)Gamepad.X]]) then
+      if Input.IsGamepadReleased(3 --[[(int)Gamepad.X]]) or Input.IsKeyReleased(Key.E) then
         return "Heavy Attack"
       end
       if Input.IsGamepadPressed(1 --[[(int)Gamepad.B]]) or Input.IsKeyPressed(Key.Space) then
@@ -39,14 +38,17 @@ System.namespace("Game", function (namespace)
       if Input.IsGamepadPressed(0 --[[(int)Gamepad.A]]) then
         return "Grab"
       end
-      if Input.IsGamepadDown(4 --[[(int)Gamepad.Y]]) then
+      if Input.IsGamepadDown(4 --[[(int)Gamepad.Y]]) or Input.IsKeyDown(Key.Q) then
         return "Charging Light"
       end
-      if Input.IsGamepadDown(3 --[[(int)Gamepad.X]]) then
+      if Input.IsGamepadDown(3 --[[(int)Gamepad.X]]) or Input.IsKeyDown(Key.E) then
         return "Charging Heavy"
       end
 
       return ""
+    end
+    IsChargingHeavy = function (this)
+      return Input.IsGamepadButtonDown(3 --[[(int)Gamepad.X]]) or Input.IsKeyDown(Key.E)
     end
     IsGuarding = function (this)
       return Input.IsKeyDown(Key.ControlL) or Input.IsGamepadDown(6 --[[(int)Gamepad.L1]])
@@ -57,6 +59,7 @@ System.namespace("Game", function (namespace)
     return {
       GetInputVector = GetInputVector,
       GetInputAction = GetInputAction,
+      IsChargingHeavy = IsChargingHeavy,
       IsGuarding = IsGuarding,
       IsLockedOn = IsLockedOn
     }
