@@ -16,6 +16,8 @@ System.namespace("Game", function (namespace)
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)
 
+      --smoothly stop the player movement
+      this.player.velocity_component.velocity = this.player.velocity_component:Deccelerate(deltaTime)
 
       --turn the player towards the target (if there is one)
       if this.player.locked_on and this.player.target ~= nil then

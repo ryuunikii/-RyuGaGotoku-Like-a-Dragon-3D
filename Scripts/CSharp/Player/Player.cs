@@ -11,10 +11,11 @@ public class Player : Script3D{
     [Property] float decceleration = 0;
     
     Camera3D camera;
+    public float camera_zoom = 1;
     public Vector3 input_direction  = new Vector3(); //input direction given from the input component.
     public bool locked_on = false;
     public float heavy_charge_amount = 0;
-
+    
     //Components
     public InputHandler input_handler;
     StateMachine state_machine;
@@ -60,6 +61,8 @@ public class Player : Script3D{
         AddState("CLightAttack1", new CLightAttack1());
         AddState("CHeavyAttack2Charge", new CHeavyAttack2Charge());
         AddState("CHeavyAttack2", new CHeavyAttack2());
+        AddState("CDoubleHeavyAttack1Charge", new CDoubleHeavyAttack1Charge());
+        AddState("CDoubleHeavyAttack1", new CDoubleHeavyAttack1());
 
         state_machine.ChangeState("Idle"); //start off in the idle state
         
@@ -212,6 +215,29 @@ public class Player : Script3D{
         return camera_focus;
     }
 
+    public float GetCameraZoom(){
+        return camera_zoom;
+    }
     
+    public void FaceDirection(Vector3 direction){//make the player face the given direction
+        if(direction.X * direction.X + direction.Z * direction.Z < 0.0001f){
+            return;
+        }
+
+        //rotate the mesh
+        float yaw = (float)Math.Atan2(direction.X, direction.Z) * 57.29578f; 
+        mesh.SetRotation(new Vector3(0, yaw, 0));
+    }
+
+    public void FaceAttackDirection(){
+        if(locked_on && target != null){
+           FaceDirection(target.GetPosition() - GetWorldPosition());
+           return;
+        }
+
+        if(input_direction.Length2() > 0.0001f){
+            FaceDirection(GetOrbitingInput(input_direction.Normalize()));
+        }
+    }
     
 }

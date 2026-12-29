@@ -17,6 +17,8 @@ public class Guarding : PlayerState{
     {
         base.Update(deltaTime);
 
+        //smoothly stop the player movement
+        player.velocity_component.velocity = player.velocity_component.Deccelerate(deltaTime);
 
         //turn the player towards the target (if there is one)
         if(player.locked_on && player.target != null){

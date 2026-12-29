@@ -7,6 +7,8 @@ Script.Require("CSharp/Character Components/Shared/State Machine/StateMachine")
 Script.Require("CSharp/Character Components/Shared/Velocity Component/VelocityComponent")
 Script.Require("CSharp/Player/States/Guarding")
 Script.Require("CSharp/Player/States/Idle")
+Script.Require("CSharp/Player/States/Movesets/Classic/CDoubleHeavyAttack1")
+Script.Require("CSharp/Player/States/Movesets/Classic/CDoubleHeavyAttack1Charge")
 Script.Require("CSharp/Player/States/Movesets/Classic/CHeavyAttack2")
 Script.Require("CSharp/Player/States/Movesets/Classic/CHeavyAttack2Charge")
 Script.Require("CSharp/Player/States/Movesets/Classic/CLightAttack1")
@@ -25,7 +27,7 @@ System.namespace("Game", function (namespace)
   --the player class
   namespace.class("Player", function (namespace)
     local Create, Start, Tick, GetOrbitingInput, GetClosestTarget, FaceTarget, RotateMesh, AddState, 
-    GetCameraFocus, class, __ctor__
+    GetCameraFocus, GetCameraZoom, FaceDirection, FaceAttackDirection, class, __ctor__
     __ctor__ = function (this)
       this.input_direction = Vec()
     end
@@ -63,6 +65,8 @@ System.namespace("Game", function (namespace)
       AddState(this, "CLightAttack1", Game.CLightAttack1())
       AddState(this, "CHeavyAttack2Charge", Game.CHeavyAttack2Charge())
       AddState(this, "CHeavyAttack2", Game.CHeavyAttack2())
+      AddState(this, "CDoubleHeavyAttack1Charge", Game.CDoubleHeavyAttack1Charge())
+      AddState(this, "CDoubleHeavyAttack1", Game.CDoubleHeavyAttack1())
 
       this.state_machine:ChangeState("Idle")
       --start off in the idle state
@@ -223,12 +227,36 @@ System.namespace("Game", function (namespace)
     GetCameraFocus = function (this)
       return this.camera_focus
     end
+    GetCameraZoom = function (this)
+      return this.camera_zoom
+    end
+    FaceDirection = function (this, direction)
+      --make the player face the given direction
+      if direction.x * direction.x + direction.z * direction.z < 0.0001 then
+        return
+      end
+
+      --rotate the mesh
+      local yaw = System.ToSingle(math.Atan2(direction.x, direction.z)) * 57.29578
+      this.mesh:SetRotation(Vec(0, yaw, 0))
+    end
+    FaceAttackDirection = function (this)
+      if this.locked_on and this.target ~= nil then
+        FaceDirection(this, (this.target:GetPosition() - this.__node:GetWorldPosition()))
+        return
+      end
+
+      if this.input_direction:Length2() > 0.0001 then
+        FaceDirection(this, GetOrbitingInput(this, this.input_direction:Normalize()))
+      end
+    end
     class = {
       base = function (out)
         return {
           out.Polyphase.Script3D
         }
       end,
+      camera_zoom = 1,
       locked_on = false,
       heavy_charge_amount = 0,
       Create = Create,
@@ -239,6 +267,9 @@ System.namespace("Game", function (namespace)
       RotateMesh = RotateMesh,
       AddState = AddState,
       GetCameraFocus = GetCameraFocus,
+      GetCameraZoom = GetCameraZoom,
+      FaceDirection = FaceDirection,
+      FaceAttackDirection = FaceAttackDirection,
       __ctor__ = __ctor__
     }
     return class
@@ -277,12 +308,24 @@ function Player:AddState(name, state)
     return self.__cs:AddState(name, state)
 end
 
+function Player:FaceAttackDirection()
+    return self.__cs:FaceAttackDirection()
+end
+
+function Player:FaceDirection(direction)
+    return self.__cs:FaceDirection(direction)
+end
+
 function Player:FaceTarget(delta_time)
     return self.__cs:FaceTarget(delta_time)
 end
 
 function Player:GetCameraFocus()
     return self.__cs:GetCameraFocus()
+end
+
+function Player:GetCameraZoom()
+    return self.__cs:GetCameraZoom()
 end
 
 function Player:GetOrbitingInput(direction)

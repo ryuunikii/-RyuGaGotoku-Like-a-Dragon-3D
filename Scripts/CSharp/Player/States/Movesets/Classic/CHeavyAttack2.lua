@@ -6,16 +6,18 @@ Script.Require("CSharp/Player/States/Movesets/PlayerAttackState")
 local System = System
 System.namespace("Game", function (namespace)
   namespace.class("CHeavyAttack2", function (namespace)
-    local EnterState, Update
+    local EnterState, Update, ExitState
     EnterState = function (this)
+      --animation params
       this.anim_name = "Heavy Attack 2"
       this.loop_animation = false
 
       System.base(this).EnterState(this)
 
+      --attack state params
       this.attack_type = 1
 
-      this.next_heavy = ""
+      this.next_heavy = "CDoubleHeavyAttack1Charge"
       this.next_light = ""
 
       this.root_motion_distance = 0.5
@@ -23,7 +25,7 @@ System.namespace("Game", function (namespace)
       this.root_motion_end_time = 0.2
 
       this.next_light_start_time = 0
-      this.next_heavy_start_time = 0.5
+      this.next_heavy_start_time = 0.3
       this.animation_end_time = 0.6
     end
     Update = function (this, deltaTime)
@@ -32,6 +34,10 @@ System.namespace("Game", function (namespace)
       this:ApplyRootMotion(deltaTime)
       this:StringCombo()
     end
+    ExitState = function (this)
+      this.player.heavy_charge_amount = 0
+      --reset heavy charge
+    end
     return {
       base = function (out)
         return {
@@ -39,7 +45,8 @@ System.namespace("Game", function (namespace)
         }
       end,
       EnterState = EnterState,
-      Update = Update
+      Update = Update,
+      ExitState = ExitState
     }
   end)
 end)

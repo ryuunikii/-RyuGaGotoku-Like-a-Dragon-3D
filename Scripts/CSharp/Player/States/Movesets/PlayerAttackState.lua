@@ -16,30 +16,41 @@ System.namespace("Game", function (namespace)
       Game.PlayerState.EnterState(this)
 
       this.player.velocity_component.velocity = Vec()
+      --reset velocity for the root motion
+      this.player:FaceAttackDirection()
 
       this.input_buffer = true
+      --stops spamming through the string.
 
+      --empty the queue
       this.queue = ""
       this.next_attack_time = 0
     end
     StringCombo = function (this)
+      --checks for player input and queues the appropriate attack and then transitions into it. If no attack is queued the player returns to idle after the animation of the attack is fully finished.
+
       if this:WorksLongerThan(this.input_buffer_time) then
+        --allow inputs to register
         this.input_buffer = false
       end
 
+      --queue the next attack. The first input pressed becomes the queued one.
       if not this.input_buffer then
         if this.player.input_handler:GetInputAction() == "Light Attack" and this.queue == "" then
+          --queue light attack
           this.queue = this.next_light
           this.next_attack_time = this.next_light_start_time
         end
 
         if this.player.input_handler:GetInputAction() == "Charging Heavy" and this.queue == "" then
+          --queue heavy attack
           this.queue = this.next_heavy
           this.next_attack_time = this.next_heavy_start_time
         end
       end
 
       if this.queue ~= "" then
+        --transition into the next attack
         if this:WorksLongerThan(this.next_attack_time) then
           this.state_machine:ChangeState(this.queue)
           return
@@ -47,16 +58,22 @@ System.namespace("Game", function (namespace)
       end
 
       if this:WorksLongerThan(this.animation_end_time) then
+        --if the queue is empty, go back to idle.
         this.state_machine:ChangeState("Idle")
         return
       end
     end
     ApplyRootMotion = function (this, deltaTime)
+      --moves the player forward without needing to calc velocity.
+
       if this:WorksBetween(this.root_motion_time, this.root_motion_end_time) then
+        --get the forward vector in the root motion window.
         local forward = (-this.player.mesh:GetForwardVector())
         forward.y = 0
+        --no vertical movement
         forward = forward:Normalize()
 
+        --move the player forward
         local step = this.root_motion_distance * deltaTime / (this.root_motion_end_time - this.root_motion_time)
         this.player.velocity_component:HandleCollisions((forward * step))
       end
@@ -64,8 +81,8 @@ System.namespace("Game", function (namespace)
     ExitState = function (this)
       Game.State.ExitState(this)
 
+      --reset queue when exiting the state.
       this.queue = ""
-
       this.input_buffer = true
     end
     return {
@@ -77,6 +94,7 @@ System.namespace("Game", function (namespace)
       input_buffer = false,
       input_buffer_time = 0.1,
       attack_type = 0,
+      attack_property = 0,
       queue = "",
       next_light = "",
       next_heavy = "",

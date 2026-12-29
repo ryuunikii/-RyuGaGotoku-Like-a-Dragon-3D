@@ -3,14 +3,17 @@ using Polyphase;
 public class CHeavyAttack2 : PlayerAttackState{
     
      public override void EnterState(){   
+        
+        //animation params
         anim_name = "Heavy Attack 2";
         loop_animation = false;
 
         base.EnterState();
 
+        //attack state params
         attack_type = 1;
 
-        next_heavy = "";
+        next_heavy = "CDoubleHeavyAttack1Charge";
         next_light = "";
 
         root_motion_distance = 0.5f;
@@ -18,7 +21,7 @@ public class CHeavyAttack2 : PlayerAttackState{
         root_motion_end_time = 0.2f;
         
         next_light_start_time = 0;
-        next_heavy_start_time = 0.5f;
+        next_heavy_start_time = 0.3f;
         animation_end_time = 0.6f;
         
     }
@@ -28,5 +31,9 @@ public class CHeavyAttack2 : PlayerAttackState{
 
         ApplyRootMotion(deltaTime);
         StringCombo();
+    }
+
+    public override void ExitState(){
+        player.heavy_charge_amount = 0; //reset heavy charge
     }
 }

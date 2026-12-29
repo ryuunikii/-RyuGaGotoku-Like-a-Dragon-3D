@@ -8,22 +8,24 @@ System.namespace("Game", function (namespace)
   namespace.class("CLightAttack1", function (namespace)
     local EnterState, Update
     EnterState = function (this)
+      --animation params
       this.anim_name = "Light Attack 1"
       this.loop_animation = false
 
       System.base(this).EnterState(this)
 
+      --attack state params
       this.attack_type = 0
 
       this.next_heavy = "CHeavyAttack2Charge"
       this.next_light = "CLightAttack2"
 
-      this.root_motion_distance = 1
-      this.root_motion_time = 0.15
-      this.root_motion_end_time = 0.3
+      this.root_motion_distance = 2
+      this.root_motion_time = 0.1
+      this.root_motion_end_time = 0.2
 
-      this.next_light_start_time = 0.3
-      this.next_heavy_start_time = 0.5
+      this.next_light_start_time = 0.2
+      this.next_heavy_start_time = 0.3
       this.animation_end_time = 0.6
     end
     Update = function (this, deltaTime)

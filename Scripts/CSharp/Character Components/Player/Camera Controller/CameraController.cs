@@ -8,6 +8,11 @@ public class CameraController : Script{
     [Property] public float min_limit = 0.5f;
     [Property] public float max_limit = 2.5f;
     [Property] public float focus_speed = 5f;
+    [Property] public float zoom_in_speed = 1f;
+    [Property] public float zoom_out_speed = 2f;
+    
+    float zoom = 1;
+
     Node3D player;
     public Camera3D camera; //the camera
     Node3D focus_point; //what the camera is looking at
@@ -88,7 +93,12 @@ public class CameraController : Script{
             current_pos.Z + (target_pos.Z - current_pos.Z) * t);
 
         mount.SetWorldPosition(new_pos); //actually move the mount to the new position;
-        nest.SetWorldPosition(mount.GetWorldPosition() + offset); //move the next to the mount's position + the offset vector
+        
+        float target_zoom = (float)Lua.Call(player, "GetCameraZoom");
+        float zoom_speed = target_zoom < zoom ? zoom_in_speed : zoom_out_speed;
+        zoom += (target_zoom - zoom) * (1f -(float)Math.Exp(-zoom_speed * deltaTime));
+
+        nest.SetWorldPosition(mount.GetWorldPosition() + offset * zoom); //move the next to the mount's position + the offset vector
     }
 
     void MoveCamera(){ //moves the actual camera itself

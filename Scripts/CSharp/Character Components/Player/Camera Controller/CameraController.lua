@@ -84,7 +84,12 @@ System.namespace("Game", function (namespace)
 
       this.mount:SetWorldPosition(new_pos)
       --actually move the mount to the new position;
-      this.nest:SetWorldPosition((this.mount:GetWorldPosition() + this.offset))
+
+      local target_zoom = System.cast(System.Single, this.player["GetCameraZoom"](this.player))
+      local zoom_speed = (target_zoom < this.zoom) and this.__node.zoom_in_speed or this.__node.zoom_out_speed
+      this.zoom = this.zoom + (((target_zoom - this.zoom) * (1 - System.ToSingle(math.Exp(- zoom_speed * deltaTime)))))
+
+      this.nest:SetWorldPosition((this.mount:GetWorldPosition() + (this.offset * this.zoom)))
       --move the next to the mount's position + the offset vector
     end
     MoveCamera = function (this)
@@ -143,6 +148,7 @@ System.namespace("Game", function (namespace)
           out.Polyphase.Script
         }
       end,
+      zoom = 1,
       Create = Create,
       Start = Start,
       Tick = Tick,
@@ -160,6 +166,8 @@ function CameraController:Create()
     self.min_limit = 0.5
     self.max_limit = 2.5
     self.focus_speed = 5
+    self.zoom_in_speed = 1
+    self.zoom_out_speed = 2
     self.__cs = CSharpCore.New(Game.CameraController, self)
     self.__cs:Create()
 end
@@ -170,6 +178,8 @@ function CameraController:GatherProperties()
         { name = "min_limit", type = DatumType.Float },
         { name = "max_limit", type = DatumType.Float },
         { name = "focus_speed", type = DatumType.Float },
+        { name = "zoom_in_speed", type = DatumType.Float },
+        { name = "zoom_out_speed", type = DatumType.Float },
     }
 end
 
