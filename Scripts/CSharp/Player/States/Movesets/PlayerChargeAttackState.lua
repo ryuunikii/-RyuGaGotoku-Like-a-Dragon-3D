@@ -33,6 +33,7 @@ System.namespace("Game", function (namespace)
 
       if this:WorksLongerThan(this.max_windup) then
         --freeze on the last frame of the animation (if the input is held longer than the length of the animation)
+        charging = false
         this.player.mesh:SetAnimationPaused(true)
       end
 

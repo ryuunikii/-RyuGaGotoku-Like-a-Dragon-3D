@@ -14,9 +14,13 @@ Script.Require("CSharp/Player/States/Movesets/Classic/CHeavyAttack2Charge")
 Script.Require("CSharp/Player/States/Movesets/Classic/CLightAttack1")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RDoubleHeavyAttack1")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RDoubleHeavyAttack1Charge")
+Script.Require("CSharp/Player/States/Movesets/Reborn/RDoubleReverseHeavyAttack1")
+Script.Require("CSharp/Player/States/Movesets/Reborn/RDoubleReverseHeavyAttack1Charge")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RHeavyAttack2")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RHeavyAttack2Charge")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RLightAttack1")
+Script.Require("CSharp/Player/States/Movesets/Reborn/RReverseHeavyAttack2")
+Script.Require("CSharp/Player/States/Movesets/Reborn/RReverseHeavyAttack2Charge")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RTrippleHeavyAttack1")
 Script.Require("CSharp/Player/States/Movesets/Reborn/RTrippleHeavyAttack1Charge")
 Script.Require("CSharp/Player/States/Moving")
@@ -35,7 +39,7 @@ System.namespace("Game", function (namespace)
   --the player class
   namespace.class("Player", function (namespace)
     local Create, Start, Tick, GetOrbitingInput, GetClosestTarget, FaceTarget, RotateMesh, AddState, 
-    GetCameraFocus, GetCameraZoom, FaceDirection, FaceAttackDirection, class, __ctor__
+    GetCameraFocus, GetCameraZoom, FaceDirection, FaceAttackDirection, IsInputBackwards, class, __ctor__
     __ctor__ = function (this)
       this.input_direction = Vec()
     end
@@ -57,6 +61,7 @@ System.namespace("Game", function (namespace)
       this.input_handler = Game.InputHandler()
       this.state_machine = Game.StateMachine()
       this.animation_controller = Game.AnimationController()
+
 
       --set component parameters
       this.velocity_component.max_speed = this.__node.max_speed
@@ -83,6 +88,12 @@ System.namespace("Game", function (namespace)
       AddState(this, "RDoubleHeavyAttack1", Game.RDoubleHeavyAttack1())
       AddState(this, "RTrippleHeavyAttack1Charge", Game.RTrippleHeavyAttack1Charge())
       AddState(this, "RTrippleHeavyAttack1", Game.RTrippleHeavyAttack1())
+      AddState(this, "RReverseHeavyAttack2Charge", Game.RReverseHeavyAttack2Charge())
+      AddState(this, "RReverseHeavyAttack2", Game.RReverseHeavyAttack2())
+      AddState(this, "RDoubleReverseHeavyAttack1Charge", Game.RDoubleReverseHeavyAttack1Charge())
+      AddState(this, "RDoubleReverseHeavyAttack1", Game.RDoubleReverseHeavyAttack1())
+
+
 
       this.style = "Classic"
 
@@ -268,6 +279,35 @@ System.namespace("Game", function (namespace)
         FaceDirection(this, GetOrbitingInput(this, this.input_direction:Normalize()))
       end
     end
+    IsInputBackwards = function (this)
+      --checks if the input is backwards (for reverse finishers)
+      if this.input_direction:Length2() < 0.0001 then
+        return false
+      end
+
+      --get the input_direction
+      local direction = GetOrbitingInput(this, this.input_direction:Normalize())
+      direction.y = 0
+
+      local dir_len = System.ToSingle(math.Sqrt(direction:Length2()))
+      if dir_len < 0.001 then
+        return false
+      end
+      direction = (direction * (1 / dir_len))
+
+      --Get where the model is currently facing
+      local facing = (-this.mesh:GetForwardVector())
+      facing.y = 0
+
+      local facing_len = System.ToSingle(math.Sqrt(facing:Length2()))
+      if facing_len < 0.001 then
+        return false
+      end
+
+      facing = (facing * (1 / facing_len))
+
+      return Vector.Dot(direction, facing) < this.reverse_threshold
+    end
     class = {
       base = function (out)
         return {
@@ -278,6 +318,7 @@ System.namespace("Game", function (namespace)
       locked_on = false,
       heavy_charge_amount = 0,
       style = "Classic",
+      reverse_threshold = - 0.5,
       Create = Create,
       Start = Start,
       Tick = Tick,
@@ -289,6 +330,7 @@ System.namespace("Game", function (namespace)
       GetCameraZoom = GetCameraZoom,
       FaceDirection = FaceDirection,
       FaceAttackDirection = FaceAttackDirection,
+      IsInputBackwards = IsInputBackwards,
       __ctor__ = __ctor__
     }
     return class
@@ -349,6 +391,10 @@ end
 
 function Player:GetOrbitingInput(direction)
     return self.__cs:GetOrbitingInput(direction)
+end
+
+function Player:IsInputBackwards()
+    return self.__cs:IsInputBackwards()
 end
 
 function Player:RotateMesh()

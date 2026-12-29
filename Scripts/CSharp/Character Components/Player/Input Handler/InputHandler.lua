@@ -10,7 +10,7 @@ end)
 System.namespace("Game", function (namespace)
   --Reads and returns player input.
   namespace.class("InputHandler", function (namespace)
-    local GetInputVector, GetInputAction, IsChargingHeavy, IsGuarding, IsLockedOn
+    local GetInputVector, GetInputAction, IsChargingHeavy, IsGuarding, IsLockedOn, IsHeavyDown
     GetInputVector = function (this)
       local input_vector = Vec()
 
@@ -52,7 +52,7 @@ System.namespace("Game", function (namespace)
       return ""
     end
     IsChargingHeavy = function (this)
-      return Input.IsGamepadButtonDown(3 --[[(int)Gamepad.X]]) or Input.IsKeyDown(Key.E)
+      return Input.IsGamepadDown(3 --[[(int)Gamepad.X]]) or Input.IsKeyDown(Key.E)
     end
     IsGuarding = function (this)
       return Input.IsKeyDown(Key.ControlL) or Input.IsGamepadDown(6 --[[(int)Gamepad.L1]])
@@ -60,12 +60,16 @@ System.namespace("Game", function (namespace)
     IsLockedOn = function (this)
       return Input.IsKeyDown(Key.ShiftL) or Input.IsGamepadDown(7 --[[(int)Gamepad.R1]])
     end
+    IsHeavyDown = function (this)
+      return Input.IsGamepadDown(3 --[[(int)Gamepad.X]]) or Input.IsKeyDown(Key.E)
+    end
     return {
       GetInputVector = GetInputVector,
       GetInputAction = GetInputAction,
       IsChargingHeavy = IsChargingHeavy,
       IsGuarding = IsGuarding,
-      IsLockedOn = IsLockedOn
+      IsLockedOn = IsLockedOn,
+      IsHeavyDown = IsHeavyDown
     }
   end)
 end)

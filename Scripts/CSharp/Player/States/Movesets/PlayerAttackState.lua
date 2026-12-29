@@ -29,8 +29,12 @@ System.namespace("Game", function (namespace)
     StringCombo = function (this)
       --checks for player input and queues the appropriate attack and then transitions into it. If no attack is queued the player returns to idle after the animation of the attack is fully finished.
 
-      if this:WorksLongerThan(this.input_buffer_time) then
+      if this.attack_type == 0 and this:WorksLongerThan(this.input_buffer_time) then
         --allow inputs to register
+        this.input_buffer = false
+      end
+
+      if this.attack_type == 1 and not this.player.input_handler:IsHeavyDown() then
         this.input_buffer = false
       end
 
@@ -44,7 +48,11 @@ System.namespace("Game", function (namespace)
 
         if this.player.input_handler:GetInputAction() == "Charging Heavy" and this.queue == "" then
           --queue heavy attack
-          this.queue = this.next_heavy
+          if this.next_reverse_heavy ~= "" and this.player:IsInputBackwards() then
+            this.queue = this.next_reverse_heavy
+          else
+            this.queue = this.next_heavy
+          end
           this.next_attack_time = this.next_heavy_start_time
         end
       end
@@ -98,6 +106,7 @@ System.namespace("Game", function (namespace)
       queue = "",
       next_light = "",
       next_heavy = "",
+      next_reverse_heavy = "",
       root_motion_distance = 0,
       root_motion_time = 0,
       root_motion_end_time = 0,
@@ -105,6 +114,7 @@ System.namespace("Game", function (namespace)
       next_heavy_start_time = 0,
       next_attack_time = 0,
       animation_end_time = 0,
+      face_on_enter = true,
       EnterState = EnterState,
       StringCombo = StringCombo,
       ApplyRootMotion = ApplyRootMotion,

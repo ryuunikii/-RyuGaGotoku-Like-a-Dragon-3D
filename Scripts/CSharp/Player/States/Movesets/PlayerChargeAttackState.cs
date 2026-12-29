@@ -32,6 +32,7 @@ public class PlayerChargeAttackState : PlayerState{
         bool charging = player.input_handler.IsChargingHeavy(); //check if the input for the heavy attack is held.
 
         if (WorksLongerThan(max_windup)){ //freeze on the last frame of the animation (if the input is held longer than the length of the animation)
+            charging = false;
             player.mesh.SetAnimationPaused(true);
         }
 

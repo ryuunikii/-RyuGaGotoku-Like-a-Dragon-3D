@@ -16,7 +16,7 @@ public class RDoubleHeavyAttack1 : PlayerAttackState{
         next_heavy = "RTrippleHeavyAttack1Charge";
         next_light = "";
 
-        root_motion_distance = 10f;
+        root_motion_distance = 15f;
         root_motion_time = 0.2f;
         root_motion_end_time = 0.55f;
         

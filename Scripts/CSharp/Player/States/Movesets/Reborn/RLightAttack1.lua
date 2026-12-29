@@ -18,6 +18,7 @@ System.namespace("Game", function (namespace)
       this.attack_type = 0
 
       this.next_heavy = "RHeavyAttack2Charge"
+      this.next_reverse_heavy = "RReverseHeavyAttack2Charge"
       this.next_light = ""
 
       this.root_motion_distance = 3
@@ -27,6 +28,10 @@ System.namespace("Game", function (namespace)
       this.next_light_start_time = 0.2
       this.next_heavy_start_time = 0.3
       this.animation_end_time = 0.6
+
+      if this.face_on_enter then
+        this.player:FaceAttackDirection()
+      end
     end
     Update = function (this, deltaTime)
       System.base(this).Update(this, deltaTime)

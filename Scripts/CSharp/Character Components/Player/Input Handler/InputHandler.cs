@@ -49,7 +49,7 @@ public class InputHandler{
     }
     
     public bool IsChargingHeavy(){
-        return (bool)Input.IsGamepadButtonDown((int)Gamepad.X) || Input.IsKeyDown(Key.E);
+        return (bool)Input.IsGamepadDown((int)Gamepad.X) || Input.IsKeyDown(Key.E);
     }
     
     //Checks if the player is guarding by returning the state of the input.
@@ -59,5 +59,9 @@ public class InputHandler{
     //checks if the player is locked on by returning the state of the input.
     public bool IsLockedOn(){
         return Input.IsKeyDown(Key.ShiftL) || Input.IsGamepadDown((int)Gamepad.R1);
+    }
+
+    public bool IsHeavyDown(){
+        return Input.IsGamepadDown((int)Gamepad.X) || Input.IsKeyDown(Key.E);
     }
 }

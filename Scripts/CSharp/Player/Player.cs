@@ -1,4 +1,5 @@
 using System;
+using System.Security.Cryptography.X509Certificates;
 using Polyphase;
 
 //the player class
@@ -27,6 +28,8 @@ public class Player : Script3D{
     public SkeletalMesh3D mesh;
 
     public string style = "Classic"; //for style switching
+    public float reverse_threshold = -0.5f; //for reverse attacks (in reborn style)
+    
     public override void Create()
     {
         base.Create();
@@ -47,6 +50,7 @@ public class Player : Script3D{
         state_machine = new StateMachine();
         animation_controller = new AnimationController();
 
+        
         //set component parameters
         velocity_component.max_speed = max_speed;
         velocity_component.acceleration = acceleration;
@@ -71,7 +75,13 @@ public class Player : Script3D{
         AddState("RDoubleHeavyAttack1Charge", new RDoubleHeavyAttack1Charge());
         AddState("RDoubleHeavyAttack1", new RDoubleHeavyAttack1());
         AddState("RTrippleHeavyAttack1Charge", new RTrippleHeavyAttack1Charge());
-         AddState("RTrippleHeavyAttack1", new RTrippleHeavyAttack1());
+        AddState("RTrippleHeavyAttack1", new RTrippleHeavyAttack1());
+        AddState("RReverseHeavyAttack2Charge", new RReverseHeavyAttack2Charge());
+        AddState("RReverseHeavyAttack2", new RReverseHeavyAttack2());
+        AddState("RDoubleReverseHeavyAttack1Charge", new RDoubleReverseHeavyAttack1Charge());
+        AddState("RDoubleReverseHeavyAttack1", new RDoubleReverseHeavyAttack1());
+
+
 
         style = "Classic";
 
@@ -249,6 +259,35 @@ public class Player : Script3D{
         if(input_direction.Length2() > 0.0001f){
             FaceDirection(GetOrbitingInput(input_direction.Normalize()));
         }
+    }
+
+    public bool IsInputBackwards(){ //checks if the input is backwards (for reverse finishers)
+        if(input_direction.Length2()  < 0.0001f){
+            return false;
+        }
+
+        //get the input_direction
+        Vector3 direction = GetOrbitingInput(input_direction.Normalize());
+        direction.Y = 0;
+
+        float dir_len = (float)Math.Sqrt(direction.Length2());
+        if(dir_len  < 0.001f){
+            return false;
+        }
+        direction = direction * (1/dir_len);
+
+        //Get where the model is currently facing
+        Vector3 facing = -mesh.GetForwardVector();
+        facing.Y = 0;
+        
+        float facing_len = (float)Math.Sqrt(facing.Length2());
+        if(facing_len  < 0.001){
+            return false;
+        }
+        
+        facing = facing * (1/facing_len);
+
+        return Vector3.Dot(direction, facing) < reverse_threshold;
     }
     
 }

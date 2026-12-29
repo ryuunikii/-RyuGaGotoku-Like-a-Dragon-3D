@@ -12,6 +12,7 @@ public class PlayerAttackState : PlayerState{ //base class for all the player's 
     public String queue = "";
     public String next_light = "";
     public String next_heavy = "";
+    public String next_reverse_heavy = "";
 
     //for moving the player forward.
     public float root_motion_distance;
@@ -24,7 +25,8 @@ public class PlayerAttackState : PlayerState{ //base class for all the player's 
     float next_attack_time;
     public float animation_end_time;
 
-   
+
+    public bool face_on_enter = true; //for reverse finishers
 
     public override void EnterState()
     {   
@@ -44,8 +46,12 @@ public class PlayerAttackState : PlayerState{ //base class for all the player's 
 
     public void StringCombo(){ //checks for player input and queues the appropriate attack and then transitions into it. If no attack is queued the player returns to idle after the animation of the attack is fully finished.
        
-        if (WorksLongerThan(input_buffer_time)){ //allow inputs to register
+        if (attack_type == 0 && WorksLongerThan(input_buffer_time)){ //allow inputs to register
             input_buffer = false;    
+        }
+
+        if(attack_type == 1 && !player.input_handler.IsHeavyDown()){
+            input_buffer = false;
         }
 
         //queue the next attack. The first input pressed becomes the queued one.
@@ -57,7 +63,12 @@ public class PlayerAttackState : PlayerState{ //base class for all the player's 
             }
 
             if(player.input_handler.GetInputAction() == "Charging Heavy" && queue == ""){ //queue heavy attack
-                queue = next_heavy;
+                if(next_reverse_heavy != "" && player.IsInputBackwards()){
+                    queue = next_reverse_heavy;
+                }
+                else{
+                    queue = next_heavy;
+                }
                 next_attack_time = next_heavy_start_time;
             }
         }

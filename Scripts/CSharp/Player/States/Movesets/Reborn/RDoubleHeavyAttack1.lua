@@ -20,7 +20,7 @@ System.namespace("Game", function (namespace)
       this.next_heavy = "RTrippleHeavyAttack1Charge"
       this.next_light = ""
 
-      this.root_motion_distance = 10
+      this.root_motion_distance = 15
       this.root_motion_time = 0.2
       this.root_motion_end_time = 0.55
 
