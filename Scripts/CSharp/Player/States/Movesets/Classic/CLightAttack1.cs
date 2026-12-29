@@ -14,7 +14,7 @@ public class CLightAttack1 : PlayerAttackState{
         attack_type = 0;
 
         next_heavy = "CHeavyAttack2Charge";
-        next_light = "CLightAttack2";
+        next_light = "";
 
         root_motion_distance = 2;
         root_motion_time = 0.1f;

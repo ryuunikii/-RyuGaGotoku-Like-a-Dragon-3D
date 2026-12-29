@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Ryan\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj": {}
+    "C:\\Users\\Ryu\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Ryan\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj": {
+    "C:\\Users\\Ryu\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Ryan\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj",
+        "projectUniqueName": "C:\\Users\\Ryu\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj",
         "projectName": "Game",
-        "projectPath": "C:\\Users\\Ryan\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj",
-        "packagesPath": "C:\\Users\\Ryan\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Ryan\\Documents\\Dragon\\Scripts\\CSharp\\obj\\",
+        "projectPath": "C:\\Users\\Ryu\\Documents\\Dragon\\Scripts\\CSharp\\Game.csproj",
+        "packagesPath": "C:\\Users\\Ryu\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Ryu\\Documents\\Dragon\\Scripts\\CSharp\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Ryan\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
+          "C:\\Users\\Ryu\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "netstandard2.1"

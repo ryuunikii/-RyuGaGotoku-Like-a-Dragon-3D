@@ -26,6 +26,7 @@ public class Player : Script3D{
     public Targetable target; //The targetable component of the closest enemy.
     public SkeletalMesh3D mesh;
 
+    public string style = "Classic"; //for style switching
     public override void Create()
     {
         base.Create();
@@ -58,11 +59,21 @@ public class Player : Script3D{
         AddState("Moving", new Moving());
         AddState("Quickstep", new Quickstep());
         AddState("Guarding", new Guarding());
+        AddState("StyleSwitch", new StyleSwitch());
         AddState("CLightAttack1", new CLightAttack1());
         AddState("CHeavyAttack2Charge", new CHeavyAttack2Charge());
         AddState("CHeavyAttack2", new CHeavyAttack2());
         AddState("CDoubleHeavyAttack1Charge", new CDoubleHeavyAttack1Charge());
         AddState("CDoubleHeavyAttack1", new CDoubleHeavyAttack1());
+        AddState("RLightAttack1", new RLightAttack1());
+        AddState("RHeavyAttack2Charge", new RHeavyAttack2Charge());
+        AddState("RHeavyAttack2", new RHeavyAttack2());
+        AddState("RDoubleHeavyAttack1Charge", new RDoubleHeavyAttack1Charge());
+        AddState("RDoubleHeavyAttack1", new RDoubleHeavyAttack1());
+        AddState("RTrippleHeavyAttack1Charge", new RTrippleHeavyAttack1Charge());
+         AddState("RTrippleHeavyAttack1", new RTrippleHeavyAttack1());
+
+        style = "Classic";
 
         state_machine.ChangeState("Idle"); //start off in the idle state
         

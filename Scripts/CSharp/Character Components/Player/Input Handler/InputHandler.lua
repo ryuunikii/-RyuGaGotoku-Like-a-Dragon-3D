@@ -45,6 +45,10 @@ System.namespace("Game", function (namespace)
         return "Charging Heavy"
       end
 
+      if Input.IsGamepadPressed(16 --[[(int)Gamepad.Up]]) or Input.IsKeyPressed(Key.Up) then
+        return "Style Switch"
+      end
+
       return ""
     end
     IsChargingHeavy = function (this)

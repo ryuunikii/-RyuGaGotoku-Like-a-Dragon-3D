@@ -1,0 +1,39 @@
+using Polyphase;
+
+public class RDoubleHeavyAttack1 : PlayerAttackState{
+    
+     public override void EnterState(){   
+        
+        //animation params
+        anim_name = "Reborn Double Heavy 2";
+        loop_animation = false;
+
+        base.EnterState();
+
+        //attack state params
+        attack_type = 1;
+
+        next_heavy = "RTrippleHeavyAttack1Charge";
+        next_light = "";
+
+        root_motion_distance = 10f;
+        root_motion_time = 0.2f;
+        root_motion_end_time = 0.55f;
+        
+        next_light_start_time = 0;
+        next_heavy_start_time = 0.6f;
+        animation_end_time = 0.7f;
+        
+    }
+
+    public override void Update(float deltaTime){
+        base.Update(deltaTime);
+
+        ApplyRootMotion(deltaTime);
+        StringCombo();
+    }
+
+    public override void ExitState(){
+        player.heavy_charge_amount = 0; //reset heavy charge
+    }
+}

@@ -32,13 +32,23 @@ System.namespace("Game", function (namespace)
         return
       end
       if this.player.input_handler:GetInputAction() == "Light Attack" then
-        this.state_machine:ChangeState("CLightAttack1")
+        if this.player.style == "Classic" then
+          this.state_machine:ChangeState("CLightAttack1")
+        end
+        if this.player.style == "Reborn" then
+          this.state_machine:ChangeState("RLightAttack1")
+        end
+
         return
       end
 
       if this.player.input_handler:IsGuarding() then
         this.state_machine:ChangeState("Guarding")
         return
+      end
+
+      if this.player.input_handler:GetInputAction() == "Style Switch" then
+        this.state_machine:ChangeState("StyleSwitch")
       end
     end
     return {

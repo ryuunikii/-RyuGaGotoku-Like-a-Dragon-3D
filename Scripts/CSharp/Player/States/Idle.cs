@@ -31,13 +31,23 @@ public class Idle : PlayerState{
             return;
         }
         if(player.input_handler.GetInputAction() == "Light Attack"){
-            state_machine.ChangeState("CLightAttack1");
+            if(player.style == "Classic"){
+                state_machine.ChangeState("CLightAttack1");
+            }
+             if(player.style == "Reborn"){
+                state_machine.ChangeState("RLightAttack1");
+            }
+            
             return;
         }
 
         if (player.input_handler.IsGuarding()){
             state_machine.ChangeState("Guarding");
             return;
+        }
+
+        if(player.input_handler.GetInputAction() == "Style Switch"){
+            state_machine.ChangeState("StyleSwitch");
         }
     }
 }

@@ -41,6 +41,10 @@ public class InputHandler{
             return "Charging Heavy";
         }
 
+        if (Input.IsGamepadPressed((int)Gamepad.Up) || Input.IsKeyPressed(Key.Up)){
+            return "Style Switch";
+        }
+
         return "";
     }
     

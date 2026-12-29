@@ -18,7 +18,7 @@ System.namespace("Game", function (namespace)
       this.attack_type = 0
 
       this.next_heavy = "CHeavyAttack2Charge"
-      this.next_light = "CLightAttack2"
+      this.next_light = ""
 
       this.root_motion_distance = 2
       this.root_motion_time = 0.1
