@@ -19,6 +19,9 @@ System.namespace("Game", function (namespace)
       --smoothly stop the player movement
       this.player.velocity_component.velocity = this.player.velocity_component:Deccelerate(deltaTime)
 
+      if this.player.locked_on then
+        this.player:FaceTarget(deltaTime)
+      end
 
       --state transitions
       if math.Sqrt(this.player.input_direction:Length2()) > 0.15 then

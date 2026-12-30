@@ -18,8 +18,11 @@ public class Idle : PlayerState{
 
         //smoothly stop the player movement
         player.velocity_component.velocity = player.velocity_component.Deccelerate(deltaTime);
-        
 
+        if (player.locked_on){
+            player.FaceTarget(deltaTime);
+        }
+        
         //state transitions
         if(Math.Sqrt(player.input_direction.Length2()) > 0.15){ //transition into the moving state if there's input from the circle stick.
             state_machine.ChangeState("Moving");
