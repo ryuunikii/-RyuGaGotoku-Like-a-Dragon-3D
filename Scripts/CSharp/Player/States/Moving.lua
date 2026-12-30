@@ -20,10 +20,12 @@ System.namespace("Game", function (namespace)
       --move the player
       this.player.velocity_component.velocity = this.player.velocity_component:Accelerate(this.player:GetOrbitingInput(this.player.input_direction:Normalize()), deltaTime)
 
-      this.player:RotateMesh()
       --rotate the mesh so it faces the correct direction
-
-
+      if this.player.locked_on then
+        this.player:FaceTarget(deltaTime)
+      else
+        this.player:RotateMesh()
+      end
       --State transitions
       if math.Sqrt(this.player.input_direction:Length2()) <= 0.15 then
         --transition into idle if there's no input from the circle stick.

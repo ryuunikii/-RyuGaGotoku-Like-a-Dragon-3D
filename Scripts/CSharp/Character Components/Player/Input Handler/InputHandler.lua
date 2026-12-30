@@ -58,7 +58,7 @@ System.namespace("Game", function (namespace)
       return Input.IsKeyDown(Key.ControlL) or Input.IsGamepadDown(6 --[[(int)Gamepad.L1]])
     end
     IsLockedOn = function (this)
-      return Input.IsKeyDown(Key.ShiftL) or Input.IsGamepadDown(7 --[[(int)Gamepad.R1]])
+      return Input.IsKeyDown(Key.Z) or Input.IsGamepadDown(7 --[[(int)Gamepad.R1]])
     end
     IsHeavyDown = function (this)
       return Input.IsGamepadDown(3 --[[(int)Gamepad.X]]) or Input.IsKeyDown(Key.E)

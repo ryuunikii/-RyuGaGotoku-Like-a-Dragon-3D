@@ -4,6 +4,8 @@ public class RDoubleReverseHeavyAttack1 : PlayerAttackState{
     
      public override void EnterState(){   
         
+        player.is_reverse = true;
+        
         //animation params
         anim_name = "Reborn Double Reverse Heavy 1";
         loop_animation = false;
@@ -12,6 +14,7 @@ public class RDoubleReverseHeavyAttack1 : PlayerAttackState{
 
         //attack state params
         attack_type = 1;
+        
 
         next_heavy = "";
         next_light = "";
@@ -35,5 +38,6 @@ public class RDoubleReverseHeavyAttack1 : PlayerAttackState{
 
     public override void ExitState(){
         player.heavy_charge_amount = 0; //reset heavy charge
+        player.is_reverse = false;
     }
 }

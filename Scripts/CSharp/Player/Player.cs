@@ -29,6 +29,7 @@ public class Player : Script3D{
 
     public string style = "Classic"; //for style switching
     public float reverse_threshold = -0.5f; //for reverse attacks (in reborn style)
+    public bool is_reverse = false;
     
     public override void Create()
     {
@@ -117,8 +118,8 @@ public class Player : Script3D{
 
         if (locked_on){ //if the player is locked on the orbiting target is the closest enemy, if not it's the camera.
             //flip the input direction if the player is locked on (since the enemy is in front of the player and the camera is always behind)
-            x_speed = x_speed * -1;
-            z_speed = z_speed * -1;
+            x_speed = x_speed * -0.75f;
+            z_speed = z_speed * -0.75f;
 
             orbit_target = target.GetPosition();
         }
@@ -194,7 +195,7 @@ public class Player : Script3D{
     }
 
     public void FaceTarget(float delta_time){ //makes the mesh face the targeted enemy.
-        if(!locked_on || target == null){ //safeguard
+        if(!locked_on || target == null || is_reverse){ //safeguard
             return;    
         }
         
@@ -251,7 +252,7 @@ public class Player : Script3D{
     }
 
     public void FaceAttackDirection(){
-        if(locked_on && target != null){
+        if(locked_on && target != null && !is_reverse){
            FaceDirection(target.GetPosition() - GetWorldPosition());
            return;
         }
@@ -262,7 +263,7 @@ public class Player : Script3D{
     }
 
     public bool IsInputBackwards(){ //checks if the input is backwards (for reverse finishers)
-        if(input_direction.Length2()  < 0.0001f){
+        if(Math.Sqrt(GetOrbitingInput(input_direction.Normalize()).Length2())  < 0.0001f){
             return false;
         }
 

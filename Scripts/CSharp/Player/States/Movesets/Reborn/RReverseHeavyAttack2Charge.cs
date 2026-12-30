@@ -5,6 +5,8 @@ public class RReverseHeavyAttack2Charge: PlayerChargeAttackState{
 
     public override void EnterState()
     {   
+        player.is_reverse = true;
+
         //animation params
         anim_name = "Reborn Reverse Heavy 2 Windup";
         loop_animation = false;
@@ -16,6 +18,8 @@ public class RReverseHeavyAttack2Charge: PlayerChargeAttackState{
 
         min_windup = 0.1f;
         max_windup = 0.5f;
+
+       
     }
 
     public override void Update(float deltaTime)
@@ -26,5 +30,4 @@ public class RReverseHeavyAttack2Charge: PlayerChargeAttackState{
         
     }
 
-   
 }

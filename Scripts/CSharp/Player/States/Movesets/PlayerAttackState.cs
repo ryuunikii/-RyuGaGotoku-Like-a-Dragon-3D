@@ -33,6 +33,7 @@ public class PlayerAttackState : PlayerState{ //base class for all the player's 
         base.EnterState();
 
         player.velocity_component.velocity = new Vector3(); //reset velocity for the root motion
+        
         player.FaceAttackDirection();
         
         input_buffer = true; //stops spamming through the string.

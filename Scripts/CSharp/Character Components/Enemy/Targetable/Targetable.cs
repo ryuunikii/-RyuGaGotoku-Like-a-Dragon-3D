@@ -5,7 +5,7 @@ using Polyphase;
 //Component that makes it's parent targetable by the player's lock on. 
 public class Targetable{
     public static List<Targetable> Targets = new List<Targetable>(); //list containing all targets
-    public Node3D owner; //parent
+    public TargetingTest owner; //parent
 
 
     public void Add(){ //Adds the targetable component into the list

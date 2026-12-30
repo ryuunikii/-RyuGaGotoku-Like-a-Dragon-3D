@@ -128,8 +128,8 @@ System.namespace("Game", function (namespace)
       if this.locked_on then
         --if the player is locked on the orbiting target is the closest enemy, if not it's the camera.
         --flip the input direction if the player is locked on (since the enemy is in front of the player and the camera is always behind)
-        x_speed = x_speed * - 1
-        z_speed = z_speed * - 1
+        x_speed = x_speed * - 0.75
+        z_speed = z_speed * - 0.75
 
         orbit_target = this.target:GetPosition()
       else
@@ -211,7 +211,7 @@ System.namespace("Game", function (namespace)
     end
     FaceTarget = function (this, delta_time)
       --makes the mesh face the targeted enemy.
-      if not this.locked_on or this.target == nil then
+      if not this.locked_on or this.target == nil or this.is_reverse then
         --safeguard
         return
       end
@@ -270,7 +270,7 @@ System.namespace("Game", function (namespace)
       this.mesh:SetRotation(Vec(0, yaw, 0))
     end
     FaceAttackDirection = function (this)
-      if this.locked_on and this.target ~= nil then
+      if this.locked_on and this.target ~= nil and not this.is_reverse then
         FaceDirection(this, (this.target:GetPosition() - this.__node:GetWorldPosition()))
         return
       end
@@ -281,7 +281,7 @@ System.namespace("Game", function (namespace)
     end
     IsInputBackwards = function (this)
       --checks if the input is backwards (for reverse finishers)
-      if this.input_direction:Length2() < 0.0001 then
+      if math.Sqrt(GetOrbitingInput(this, this.input_direction:Normalize()):Length2()) < 0.0001 then
         return false
       end
 
@@ -319,6 +319,7 @@ System.namespace("Game", function (namespace)
       heavy_charge_amount = 0,
       style = "Classic",
       reverse_threshold = - 0.5,
+      is_reverse = false,
       Create = Create,
       Start = Start,
       Tick = Tick,

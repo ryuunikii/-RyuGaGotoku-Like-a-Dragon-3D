@@ -12,6 +12,7 @@ System.namespace("Game", function (namespace)
       this.anim_name = "Reborn Double Heavy 2 Windup"
       this.loop_animation = false
 
+
       System.base(this).EnterState(this)
 
       --charge state params

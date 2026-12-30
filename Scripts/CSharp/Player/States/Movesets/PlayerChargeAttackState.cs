@@ -14,11 +14,10 @@ public class PlayerChargeAttackState : PlayerState{
     public float charge;
     public float max_charge = 1;
 
-
     public override void EnterState()
     {
         base.EnterState();
-        
+
         player.FaceAttackDirection();
 
         charge = 0; //reset the charge

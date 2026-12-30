@@ -8,7 +8,8 @@ public class RDoubleHeavyAttack1Charge: PlayerChargeAttackState{
         //animation params
         anim_name = "Reborn Double Heavy 2 Windup";
         loop_animation = false;
-
+        
+        
         base.EnterState();
 
         //charge state params

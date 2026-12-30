@@ -8,6 +8,8 @@ System.namespace("Game", function (namespace)
   namespace.class("RReverseHeavyAttack2Charge", function (namespace)
     local EnterState, Update
     EnterState = function (this)
+      this.player.is_reverse = true
+
       --animation params
       this.anim_name = "Reborn Reverse Heavy 2 Windup"
       this.loop_animation = false

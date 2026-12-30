@@ -8,6 +8,8 @@ System.namespace("Game", function (namespace)
   namespace.class("RDoubleReverseHeavyAttack1", function (namespace)
     local EnterState, Update, ExitState
     EnterState = function (this)
+      this.player.is_reverse = true
+
       --animation params
       this.anim_name = "Reborn Double Reverse Heavy 1"
       this.loop_animation = false
@@ -16,6 +18,7 @@ System.namespace("Game", function (namespace)
 
       --attack state params
       this.attack_type = 1
+
 
       this.next_heavy = ""
       this.next_light = ""
@@ -37,6 +40,7 @@ System.namespace("Game", function (namespace)
     ExitState = function (this)
       this.player.heavy_charge_amount = 0
       --reset heavy charge
+      this.player.is_reverse = false
     end
     return {
       base = function (out)

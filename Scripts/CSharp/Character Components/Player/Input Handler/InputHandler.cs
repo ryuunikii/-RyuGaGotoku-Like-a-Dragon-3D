@@ -58,7 +58,7 @@ public class InputHandler{
     }
     //checks if the player is locked on by returning the state of the input.
     public bool IsLockedOn(){
-        return Input.IsKeyDown(Key.ShiftL) || Input.IsGamepadDown((int)Gamepad.R1);
+        return Input.IsKeyDown(Key.Z) || Input.IsGamepadDown((int)Gamepad.R1);
     }
 
     public bool IsHeavyDown(){

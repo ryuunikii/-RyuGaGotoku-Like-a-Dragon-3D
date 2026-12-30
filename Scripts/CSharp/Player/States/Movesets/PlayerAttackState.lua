@@ -17,6 +17,7 @@ System.namespace("Game", function (namespace)
 
       this.player.velocity_component.velocity = Vec()
       --reset velocity for the root motion
+
       this.player:FaceAttackDirection()
 
       this.input_buffer = true

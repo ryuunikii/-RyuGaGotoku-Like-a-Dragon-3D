@@ -32,7 +32,7 @@ System.namespace("Game", function (namespace)
     end
     GetPosition = function (this)
       --returns the position of the parent node. 
-      return this.owner:GetWorldPosition()
+      return this.owner.__node:GetWorldPosition()
     end
     class = {
       Add = Add,

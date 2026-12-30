@@ -18,9 +18,14 @@ public class Moving : PlayerState{
         //move the player
         player.velocity_component.velocity =  player.velocity_component.Accelerate(player.GetOrbitingInput(player.input_direction.Normalize()), deltaTime);
 
-        player.RotateMesh(); //rotate the mesh so it faces the correct direction
-        
+        //rotate the mesh so it faces the correct direction
+        if (player.locked_on){
+            player.FaceTarget(deltaTime);
+        }
+        else{
+             player.RotateMesh(); 
 
+        }
         //State transitions
         if(Math.Sqrt(player.input_direction.Length2()) <= 0.15){ //transition into idle if there's no input from the circle stick.
             state_machine.ChangeState("Idle");
